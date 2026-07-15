@@ -1,0 +1,43 @@
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial;
+}
+
+h1{
+    text-align:center;
+    color:gold;
+    margin:30px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    padding:40px;
+}
+
+.card{
+    background:#222;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.card img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+button{
+    background:gold;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+    font-weight:bold;
+}

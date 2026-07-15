@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.product_name }} | Ravi Jewellery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #fffaf2, #f8f0e3); color: #2c2c2c; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        .detail-card { background: rgba(255,255,255,0.95); border: 1px solid #efe0c7; border-radius: 24px; box-shadow: 0 16px 38px rgba(0,0,0,.08); }
+        .btn-gold { background: linear-gradient(135deg, #c5a059, #ab7d2d); color: white; border: none; border-radius: 999px; }
+        /* Thumbnail and small image helpers */
+        .thumb-img { object-fit: cover; width: 72px; height: 72px; border-radius: 8px; cursor: pointer; }
+        .rounded-thumb { width:48px; height:48px; object-fit:cover; border-radius:8px; }
+        @media (max-width: 992px) {
+            #mainImage { height: 420px; }
+            .detail-card { padding: 30px; }
+        }
+        @media (max-width: 768px) {
+            .row.g-5 { gap: 1.5rem; }
+            .thumb-img { width: 55px; height: 55px; }
+            .detail-card { padding: 24px; }
+            .btn-gold { width: 100%; }
+            .d-grid.gap-2 { gap: 0.9rem; }
+        }
+        @media (max-width: 576px) {
+            #mainImage { height: 320px; }
+            .col-lg-5, .col-lg-7 { flex: 0 0 100%; max-width: 100%; }
+            .detail-card { padding: 18px; }
+            .detail-card .row.text-center { display: grid; grid-template-columns: 1fr; gap: 12px; }
+            .btn { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="detail-card p-4 p-lg-5">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="position-relative">
+                    <div id="mainImageWrapper" style="overflow:hidden;border-radius:14px;">
+                        <img id="mainImage" src="{{ product_image_url(product.image) }}" class="img-fluid w-100 product-image" style="transition:transform .25s ease;" alt="{{ product.product_name }}">
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        {% set imgs = product.images if product.images else [product.image] %}
+                        {% for img in imgs %}
+                        <img src="{{ product_image_url(img) }}" class="img-thumbnail thumb-img" style="width:72px;height:72px;border-radius:8px;cursor:pointer;object-fit:cover;" data-src="{{ product_image_url(img) }}" alt="thumb">
+                        {% endfor %}
+                        <button id="view360Btn" class="btn btn-outline-secondary ms-auto" style="height:42px;">360° View</button>
+                    </div>
+                    {% if product.video_url %}
+                    <div class="mt-3">
+                        <video controls style="width:100%;border-radius:12px;max-height:260px;object-fit:cover;">
+                            <source src="{{ product.video_url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    {% endif %}
+                    {% if product.certificate_path %}
+                    <div class="mt-3">
+                        <a href="{{ url_for('static', filename=product.certificate_path) }}" class="btn btn-outline-dark me-2">View Certificate</a>
+                        <a href="{{ url_for('certificate_pdf', product_id=product.product_id) }}" class="btn btn-dark">Download Certificate (PDF)</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h1 class="mb-1">{{ product.product_name }}</h1>
+                        <p class="text-muted mb-0">{{ product.category or 'Luxury Jewellery' }} · {{ product.purity or '22K' }}</p>
+                    </div>
+                    <span class="badge rounded-pill text-bg-light">⭐ {{ product.rating or '4.8' }}</span>
+                </div>
+
+                <h2 class="text-gold fw-bold mb-3">₹ {{ product.price }}</h2>
+                <p class="text-muted">{{ product.description or 'Elegant craftsmanship designed to celebrate important moments.' }}</p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6"><strong>Metal:</strong> {{ product.metal_type or 'Gold' }}</div>
+                    <div class="col-sm-6"><strong>Gemstone:</strong> {{ product.gemstone or 'Diamond' }}</div>
+                    <div class="col-sm-6"><strong>Weight:</strong> {{ product.weight or '18g' }}</div>
+                    <div class="col-sm-6"><strong>Occasion:</strong> {{ product.occasion or 'Wedding' }}</div>
+                    <div class="col-sm-6"><strong>Gender:</strong> {{ product.gender or 'Women' }}</div>
+                    <div class="col-sm-6"><strong>Stock:</strong> {{ product.stock or '10' }} available</div>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="mb-2">Hallmark & Purity</h5>
+                    <p class="text-muted small mb-1">Hallmark: <strong>{{ product.hallmark or 'Govt. Hallmark' }}</strong></p>
+                    <p class="text-muted small">Purity: <strong>{{ product.purity or '22K' }}</strong></p>
+                </div>
+
+                <div class="d-grid gap-2 mb-4">
+                    <form action="/add_to_cart/{{ product.product_id }}" method="POST">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <label class="form-label mb-0">Quantity</label>
+                            <select class="form-select form-select-sm" name="quantity" style="width: 90px;">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-gold btn-lg w-100">Add to Cart</button>
+                    </form>
+                    <a href="/checkout" class="btn btn-outline-dark btn-lg">Buy Now</a>
+                    <a href="/add_wishlist/{{ product.product_id }}" class="btn btn-outline-danger btn-lg">Add to Wishlist</a>
+                </div>
+
+                <div class="row text-center border-top pt-3">
+                    <div class="col"><i class="bi bi-truck fs-4"></i><div class="small mt-2">Free Delivery</div></div>
+                    <div class="col"><i class="bi bi-shield-lock fs-4"></i><div class="small mt-2">Secure Payment</div></div>
+                    <div class="col"><i class="bi bi-arrow-repeat fs-4"></i><div class="small mt-2">Easy Returns</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h3 class="mb-3">Customer Reviews</h3>
+        <div id="reviewsList">
+            {% if reviews %}
+                {% for r in reviews %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong>{{ r.name or 'Guest' }}</strong>
+                                <div class="small text-muted">Rating: {{ r.rating }} · {{ r.created_at.strftime('%d %b %Y') if r.created_at else '' }}</div>
+                            </div>
+                        </div>
+                        <p class="mt-2 mb-0">{{ r.comment }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No reviews yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-lg-4">
+            <div class="detail-card p-4">
+                <h4 class="mb-3">Delivery Checker</h4>
+                <form id="deliveryForm" class="d-flex gap-2">
+                    <input type="text" id="pincode" name="pincode" class="form-control" placeholder="Enter Pincode" maxlength="6">
+                    <button type="submit" class="btn btn-gold">Check</button>
+                </form>
+                <div id="deliveryResult" class="mt-3 text-muted">Enter a 6-digit pincode to see the delivery estimate.</div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="detail-card p-4">
+                <h4 class="mb-3">Compare Products</h4>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between"><span>Weight</span><strong>{{ product.weight or '18g' }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between"><span>Price</span><strong>₹{{ product.price }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between"><span>Purity</span><strong>{{ product.purity or '22K' }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between"><span>Stone</span><strong>{{ product.gemstone or 'Diamond' }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between"><span>Making Charges</span><strong>₹500</strong></li>
+                    <li class="list-group-item d-flex justify-content-between"><span>Rating</span><strong>{{ product.rating or '4.8' }}</strong></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="detail-card p-4">
+                <h4 class="mb-3">Recently Viewed</h4>
+                {% if recently_viewed_products %}
+                <div class="d-flex flex-column gap-2">
+                    {% for item in recently_viewed_products %}
+                    <a href="/product/{{ item.id }}" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+                        <img src="{{ product_image_url(item.image) }}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" alt="{{ item.name }}">
+                        <span>{{ item.name }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">No recent products yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+    </div>
+
+    {% if related_products %}
+    <div class="mt-5">
+        <h3 class="mb-3">Related Products</h3>
+        <div class="row g-4">
+            {% for item in related_products %}
+            <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                    <img src="{{ product_image_url(item.image) }}" class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ item.product_name }}">
+                    <div class="card-body">
+                        <h6>{{ item.product_name }}</h6>
+                        <p class="text-muted small mb-2">₹{{ item.price }}</p>
+                        <a href="/product/{{ item.product_id }}" class="btn btn-outline-dark btn-sm">View</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+</div>
+<script>
+document.getElementById('deliveryForm')?.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const pincode = document.getElementById('pincode').value.trim();
+    const result = document.getElementById('deliveryResult');
+    if (!/^\d{6}$/.test(pincode)) {
+        result.innerHTML = '<span class="text-danger">Please enter a valid 6-digit pincode.</span>';
+        return;
+    }
+    result.innerHTML = 'Checking...';
+    const response = await fetch('{{ url_for("check_delivery") }}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams({pincode})
+    });
+    const data = await response.json();
+    result.innerHTML = data.success ? `<span class="text-success">${data.message}</span>` : `<span class="text-danger">${data.message}</span>`;
+});
+</script>
+<script>
+// Thumbnail click switches main image
+document.querySelectorAll('.thumb-img').forEach(function(t){
+    t.addEventListener('click', function(){
+        const src = this.getAttribute('data-src');
+        const main = document.getElementById('mainImage');
+        if(main && src){ main.src = src; }
+    });
+});
+
+// Simple hover zoom
+const mainImageWrapper = document.getElementById('mainImageWrapper');
+const mainImage = document.getElementById('mainImage');
+if(mainImageWrapper && mainImage){
+    mainImageWrapper.addEventListener('mousemove', function(e){
+        const rect = this.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width * 100;
+        const y = (e.clientY - rect.top) / rect.height * 100;
+        mainImage.style.transformOrigin = `${x}% ${y}%`;
+        mainImage.style.transform = 'scale(1.8)';
+    });
+    mainImageWrapper.addEventListener('mouseleave', function(){
+        mainImage.style.transform = 'scale(1)';
+        mainImage.style.transformOrigin = 'center center';
+    });
+}
+
+// 360 view placeholder - opens a simple modal with thumbnails (integration with a real 360 viewer can be added later)
+document.getElementById('view360Btn')?.addEventListener('click', function(){
+    const imgs = Array.from(document.querySelectorAll('.thumb-img')).map(i=>i.getAttribute('data-src'));
+    let html = '<div style="max-height:70vh;overflow:auto;display:flex;gap:8px;flex-wrap:wrap;padding:12px;">';
+    imgs.forEach(s=>{ html += `<img src="${s}" style="width:160px;height:160px;object-fit:cover;border-radius:8px;margin:6px;">`; });
+    html += '</div>';
+    const modal = document.createElement('div');
+    modal.style.position='fixed';modal.style.left=0;modal.style.top=0;modal.style.width='100%';modal.style.height='100%';modal.style.background='rgba(0,0,0,0.6)';modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';modal.style.zIndex=9999;
+    const box = document.createElement('div');box.style.background='#fff';box.style.borderRadius='12px';box.style.padding='8px';box.innerHTML = `<div style="padding:8px;max-width:92vw;">${html}<div style="text-align:right;margin-top:8px;"><button id='close360' class='btn btn-outline-dark'>Close</button></div></div>`;
+    modal.appendChild(box);document.body.appendChild(modal);
+    document.getElementById('close360').addEventListener('click', function(){ document.body.removeChild(modal); });
+});
+</script>
+</body>
+</html>

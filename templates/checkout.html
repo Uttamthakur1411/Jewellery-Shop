@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Ravi Jewellery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+</head>
+
+<body>
+
+<div class="container py-5" style="max-width: 1200px;">
+
+    <div class="text-center mb-5">
+        <h1 class="checkout-title">
+            Secure <span>Checkout</span>
+        </h1>
+        <p class="secure-subtitle"><i class="bi bi-lock-fill me-1"></i> Smart & Encrypted Checkout</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+            <div class="checkout-card">
+                
+                <h3 class="mb-4">
+                    <i class="bi bi-person"></i> 1. Billing Details
+                </h3>
+
+                <form action="/place_order" method="POST">
+
+                    <div class="row g-3">
+                        <div class="col-md-6 mb-3">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="9876543210" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email">Email Address (Optional)</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address">Street Address</label>
+                        <textarea class="form-control" id="address" name="address" placeholder="Flat, House no., Apartment" required></textarea>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6 mb-3">
+                            <label for="city">City</label>
+                            <input type="text" class="form-control" id="city" name="city" placeholder="City" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="pincode">Pincode / ZIP</label>
+                            <input type="text" class="form-control" id="pincode" name="pincode" placeholder="Pincode" required>
+                        </div>
+                    </div>
+
+                    <hr class="luxury-hr">
+
+                    <h3 class="mb-4">
+                        <i class="bi bi-credit-card"></i> 2. Payment Method
+                    </h3>
+
+                    <div class="payment-box">
+                        
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="COD" checked>
+                            <div class="payment-content">
+                                <i class="bi bi-cash-stack"></i>
+                                <h6>Cash On Delivery (COD)</h6>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="UPI">
+                            <div class="payment-content">
+                                <i class="bi bi-phone"></i>
+                                <h6>UPI (GPay / PhonePe)</h6>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="CARD">
+                            <div class="payment-content">
+                                <i class="bi bi-credit-card-2-front"></i>
+                                <h6>Credit / Debit Card</h6>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="upi-payment-section" class="mt-3 p-3 border rounded bg-light" style="display: none;">
+                        <h6 class="mb-3"><i class="bi bi-shield-lock-fill me-2"></i> Secure UPI Payment</h6>
+                        <div class="mb-3">
+                            <label for="upi_id">UPI ID</label>
+                            <input type="text" class="form-control" id="upi_id" name="upi_id" placeholder="yourname@okhdfcbank" autocomplete="off">
+                        </div>
+                        <div class="mb-3">
+                            <label for="payment_reference">Payment Reference</label>
+                            <input type="text" class="form-control" id="payment_reference" name="payment_reference" placeholder="Enter the payment reference shown after payment" autocomplete="off">
+                        </div>
+                        <div class="border rounded p-3 bg-white text-center">
+                            <div class="mb-2 fw-semibold">Scan QR to pay securely</div>
+                            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 140px; height: 140px; border: 2px dashed #c5a059; border-radius: 16px; color: #c5a059; font-weight: 700;">
+                                QR
+                            </div>
+                            <small class="text-muted">Pay via GPay / PhonePe and enter the reference for instant order confirmation.</small>
+                        </div>
+                    </div>
+
+                    <button class="place-order">
+                        <i class="bi bi-shield-check me-2"></i> Place Secure Order
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="summary-card">
+                
+                <h3>Order Summary</h3>
+
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <strong>₹ {{ subtotal }}</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>GST (3%)</span>
+                    <strong>₹ {{ gst }}</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <strong style="color: #2ec4b6; font-weight: 600;">FREE</strong>
+                </div>
+
+                <hr class="dashed-hr">
+
+                <div class="summary-item align-items-center mb-4">
+                    <span class="total-label">Grand Total</span>
+                    <span class="summary-total">₹ {{ grand_total }}</span>
+                </div>
+
+                <div class="secure-box">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    <p>
+                        100% Secure Payment<br>
+                        <span>SSL Encrypted Checkout</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const paymentInputs = document.querySelectorAll('input[name="payment"]');
+    const upiSection = document.getElementById('upi-payment-section');
+    const upiFields = ['upi_id', 'payment_reference'];
+
+    function toggleUpiSection() {
+        const selected = document.querySelector('input[name="payment"]:checked')?.value;
+        const showUpi = selected === 'UPI';
+        upiSection.style.display = showUpi ? 'block' : 'none';
+        upiFields.forEach((fieldId) => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.required = showUpi;
+            }
+        });
+    }
+
+    paymentInputs.forEach((input) => input.addEventListener('change', toggleUpiSection));
+    toggleUpiSection();
+</script>
+</body>
+</html>

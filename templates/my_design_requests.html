@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 rounded-4 shadow-sm" style="background: linear-gradient(135deg, #fffaf1 0%, #f6e9cb 100%);">
+                <div class="card-body p-4 p-lg-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+                    <div>
+                        <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#fff; color:#8a5a00;">
+                            <i class="bi bi-stars me-1"></i> Your design journey
+                        </span>
+                        <h2 class="fw-bold mb-2" style="color: #aa843d;">My Design Requests</h2>
+                        <p class="text-muted mb-0">Track every custom request and stay updated with the latest design quotes.</p>
+                    </div>
+                    <a href="/custom_design_request" class="btn btn-lg rounded-pill mt-3 mt-md-0" style="background-color: #aa843d; color: white; font-weight: 600;">
+                        <i class="bi bi-plus-circle me-2"></i> Submit New Design
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if requests %}
+    <div class="row g-4">
+        {% for req in requests %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <p class="small text-uppercase text-muted mb-1">Design request</p>
+                            <h5 class="fw-bold mb-0">{{ req.jewelry_type or 'Custom Jewellery' }}</h5>
+                        </div>
+                        <span class="badge rounded-pill
+                            {% if req.status == 'Pending' %}bg-warning text-dark
+                            {% elif req.status == 'Quote Sent' %}bg-info
+                            {% elif req.status == 'Accepted' %}bg-success
+                            {% elif req.status == 'Rejected' %}bg-danger
+                            {% endif %}">
+                            {{ req.status or 'Pending' }}
+                        </span>
+                    </div>
+
+                    <p class="text-muted small mb-3">
+                        <i class="bi bi-calendar-event me-1"></i>
+                        {{ req.created_at.strftime('%d %B %Y') if req.created_at else 'N/A' }}
+                    </p>
+
+                    <div class="mb-3">
+                        <p class="small text-muted mb-1">Budget</p>
+                        <p class="fw-semibold mb-0">Rs. {{ req.budget|int if req.budget else '0' }}</p>
+                        {% if req.admin_quote %}
+                        <p class="small text-muted mt-2 mb-0">Quote: <strong style="color: #aa843d;">Rs. {{ req.admin_quote|int }}</strong></p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <p class="small text-muted mb-1">Description</p>
+                        <p class="small text-muted mb-0">
+                            {{ req.description[:110] + '...' if req.description and req.description|length > 110 else req.description or 'No description provided yet.' }}
+                        </p>
+                    </div>
+
+                    {% set sketch_image = req.sketch_image or req.sketch_path or '' %}
+                    {% set reference_image = req.reference_image or req.reference_image_path or '' %}
+                    {% if sketch_image or reference_image %}
+                    <div class="mb-3">
+                        <p class="small text-muted mb-2">Images</p>
+                        <div class="d-flex gap-2">
+                            {% if sketch_image %}
+                            <img src="/static/uploads/{{ sketch_image }}" class="rounded" style="width: 56px; height: 56px; object-fit: cover;">
+                            {% endif %}
+                            {% if reference_image %}
+                            <img src="/static/uploads/{{ reference_image }}" class="rounded" style="width: 56px; height: 56px; object-fit: cover;">
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <button class="btn btn-sm w-100 rounded-pill" style="background-color: #f7efe1; color: #8a5a00; font-weight: 600;" data-bs-toggle="modal" data-bs-target="#detailModal{{ req.id }}">
+                        View Full Details
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal fade" id="detailModal{{ req.id }}" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content rounded-4 border-0">
+                        <div class="modal-header border-0">
+                            <h5 class="modal-title fw-bold" style="color: #aa843d;">Design Request #{{ req.id }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-2">Request Information</h6>
+                                <p class="mb-1"><strong>Jewellery Type:</strong> {{ req.jewelry_type or 'Custom jewellery' }}</p>
+                                <p class="mb-1"><strong>Budget:</strong> Rs. {{ req.budget|int if req.budget else '0' }}</p>
+                                <p class="mb-1"><strong>Status:</strong> {{ req.status }}</p>
+                                <p class="mb-0"><strong>Submitted:</strong> {{ req.created_at.strftime('%d %B %Y at %H:%M') if req.created_at else 'N/A' }}</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-2">Your Design Description</h6>
+                                <p class="bg-light p-3 rounded">{{ req.description or 'No description provided yet.' }}</p>
+                            </div>
+
+                            <div class="row mb-4">
+                                {% set sketch_image = req.sketch_image or req.sketch_path or '' %}
+                                {% set reference_image = req.reference_image or req.reference_image_path or '' %}
+                                {% if sketch_image %}
+                                <div class="col-md-6 text-center">
+                                    <h6 class="fw-bold mb-2">Sketch</h6>
+                                    <img src="/static/uploads/{{ sketch_image }}" class="img-fluid rounded" style="max-height: 300px;">
+                                </div>
+                                {% endif %}
+                                {% if reference_image %}
+                                <div class="col-md-6 text-center">
+                                    <h6 class="fw-bold mb-2">Reference</h6>
+                                    <img src="/static/uploads/{{ reference_image }}" class="img-fluid rounded" style="max-height: 300px;">
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            {% if req.status != 'Pending' %}
+                            <hr class="my-4">
+                            <div class="bg-light p-4 rounded">
+                                <h6 class="fw-bold mb-3">Admin Response</h6>
+                                {% if req.admin_quote %}
+                                <p><strong>Quote Amount:</strong> <span style="color: #aa843d; font-size: 1.2em;">Rs. {{ req.admin_quote|int }}</span></p>
+                                {% endif %}
+                                {% if req.admin_notes %}
+                                <p class="mb-0"><strong>Notes:</strong> {{ req.admin_notes }}</p>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+
+                            {% if req.status == 'Pending' %}
+                            <div class="alert alert-info mt-4 mb-0">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Our design team is reviewing your request. You’ll receive a quote soon.
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="modal-footer border-0">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info rounded-4 border-0 shadow-sm" role="alert">
+        <h5 class="fw-bold">No Design Requests Yet</h5>
+        <p class="mb-0">You haven't submitted any custom design requests yet. <a href="/custom_design_request" class="alert-link">Submit your first design</a> now.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

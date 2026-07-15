@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4" style="background: linear-gradient(135deg, #fffaf0, #f6e9cb);">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <h1 class="fw-bold" style="color: #aa843d;">💍 Ring Size Calculator</h1>
+                        <p class="text-muted">Find your perfect ring size using our easy calculator</p>
+                    </div>
+
+                    <div class="row g-4 mb-5">
+                        <!-- Method 1: Circumference -->
+                        <div class="col-md-6">
+                            <div class="card border-2 p-4 text-center" style="border-color: #c5a059;">
+                                <h5 class="fw-bold mb-3">Method 1: Finger Circumference</h5>
+                                <p class="small text-muted mb-3">Measure around your finger with a thread</p>
+                                <div class="mb-3">
+                                    <label for="circumference" class="form-label">Circumference (mm)</label>
+                                    <input type="number" class="form-control form-control-lg text-center" 
+                                           id="circumference" placeholder="e.g., 54.4" step="0.1">
+                                </div>
+                                <button class="btn btn-lg" style="background-color: #aa843d; color: white; width: 100%;" 
+                                        onclick="calculateFromCircumference()">Calculate</button>
+                            </div>
+                        </div>
+
+                        <!-- Method 2: Diameter -->
+                        <div class="col-md-6">
+                            <div class="card border-2 p-4 text-center" style="border-color: #c5a059;">
+                                <h5 class="fw-bold mb-3">Method 2: Finger Diameter</h5>
+                                <p class="small text-muted mb-3">Measure diameter of your finger</p>
+                                <div class="mb-3">
+                                    <label for="diameter" class="form-label">Diameter (mm)</label>
+                                    <input type="number" class="form-control form-control-lg text-center" 
+                                           id="diameter" placeholder="e.g., 17.3" step="0.1">
+                                </div>
+                                <button class="btn btn-lg" style="background-color: #aa843d; color: white; width: 100%;" 
+                                        onclick="calculateFromDiameter()">Calculate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results" class="d-none">
+                        <div class="card bg-light p-4 rounded-4 mb-4">
+                            <h5 class="fw-bold mb-4 text-center">Your Ring Size</h5>
+                            <div class="row text-center g-3">
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-white rounded-3 border-2" style="border-color: #c5a059;">
+                                        <p class="small text-muted mb-1">US Size</p>
+                                        <p class="fw-bold" style="font-size: 2.5em; color: #aa843d;" id="usSize">-</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-white rounded-3 border-2" style="border-color: #c5a059;">
+                                        <p class="small text-muted mb-1">Indian Size</p>
+                                        <p class="fw-bold" style="font-size: 2.5em; color: #aa843d;" id="indianSize">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-4">
+                            <div class="row text-center g-3">
+                                <div class="col-md-4">
+                                    <p class="small text-muted mb-1">Circumference</p>
+                                    <p class="fw-bold" style="color: #aa843d;" id="circumResult">-</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="small text-muted mb-1">Diameter</p>
+                                    <p class="fw-bold" style="color: #aa843d;" id="diameterResult">-</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="small text-muted mb-1">EU Size</p>
+                                    <p class="fw-bold" style="color: #aa843d;" id="euSize">-</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-secondary w-100 btn-lg" onclick="resetCalculator()">Calculate Another</button>
+                    </div>
+
+                    <!-- Size Chart -->
+                    <hr class="my-5">
+                    <div>
+                        <h5 class="fw-bold mb-4">Ring Size Chart Reference</h5>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead style="background-color: #f8f8f8;">
+                                    <tr>
+                                        <th>US Size</th>
+                                        <th>Indian Size</th>
+                                        <th>EU Size</th>
+                                        <th>Diameter (mm)</th>
+                                        <th>Circumference (mm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>4</td><td>7</td><td>47</td><td>14.9</td><td>46.9</td></tr>
+                                    <tr><td>5</td><td>8</td><td>49</td><td>15.3</td><td>48.1</td></tr>
+                                    <tr><td>6</td><td>10</td><td>52</td><td>16.5</td><td>51.8</td></tr>
+                                    <tr><td>7</td><td>12</td><td>54</td><td>17.1</td><td>53.7</td></tr>
+                                    <tr><td>8</td><td>14</td><td>57</td><td>18.2</td><td>57.2</td></tr>
+                                    <tr><td>9</td><td>16</td><td>59</td><td>18.9</td><td>59.3</td></tr>
+                                    <tr><td>10</td><td>18</td><td>62</td><td>19.4</td><td>60.9</td></tr>
+                                    <tr><td>11</td><td>20</td><td>64</td><td>20.7</td><td>65.0</td></tr>
+                                    <tr><td>12</td><td>22</td><td>67</td><td>21.3</td><td>66.9</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tips -->
+                    <div class="alert alert-info mt-4" role="alert">
+                        <h6 class="alert-heading fw-bold">Tips for Accurate Measurement:</h6>
+                        <ul class="mb-0 small">
+                            <li>Measure at room temperature (fingers expand in heat)</li>
+                            <li>Measure in the evening when fingers are slightly larger</li>
+                            <li>Use a thread and ruler for circumference measurement</li>
+                            <li>For comfort, your ring should slide easily but not come off</li>
+                            <li>If between sizes, choose the larger one</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Ring size data mapping
+const sizeChart = [
+    { us: 4, indian: 7, eu: 47, diameter: 14.9, circumference: 46.9 },
+    { us: 4.5, indian: 8, eu: 49, diameter: 15.3, circumference: 48.1 },
+    { us: 5, indian: 9, eu: 50, diameter: 15.7, circumference: 49.3 },
+    { us: 5.5, indian: 10, eu: 52, diameter: 16.1, circumference: 50.6 },
+    { us: 6, indian: 11, eu: 52, diameter: 16.5, circumference: 51.8 },
+    { us: 6.5, indian: 12, eu: 53, diameter: 16.9, circumference: 53.1 },
+    { us: 7, indian: 13, eu: 54, diameter: 17.3, circumference: 54.4 },
+    { us: 7.5, indian: 14, eu: 55, diameter: 17.7, circumference: 55.6 },
+    { us: 8, indian: 15, eu: 57, diameter: 18.1, circumference: 56.8 },
+    { us: 8.5, indian: 16, eu: 58, diameter: 18.5, circumference: 58.1 },
+    { us: 9, indian: 17, eu: 59, diameter: 18.9, circumference: 59.3 },
+    { us: 9.5, indian: 18, eu: 60, diameter: 19.3, circumference: 60.6 },
+    { us: 10, indian: 19, eu: 62, diameter: 19.7, circumference: 61.8 },
+    { us: 10.5, indian: 20, eu: 63, diameter: 20.1, circumference: 63.1 },
+    { us: 11, indian: 21, eu: 64, diameter: 20.6, circumference: 64.7 },
+    { us: 12, indian: 22, eu: 67, diameter: 21.3, circumference: 66.9 }
+];
+
+function findClosestSize(measurement, type) {
+    let closest = sizeChart[0];
+    let minDiff = Math.abs(sizeChart[0][type] - measurement);
+    
+    for (let size of sizeChart) {
+        let diff = Math.abs(size[type] - measurement);
+        if (diff < minDiff) {
+            minDiff = diff;
+            closest = size;
+        }
+    }
+    return closest;
+}
+
+function calculateFromCircumference() {
+    const circumference = parseFloat(document.getElementById('circumference').value);
+    if (!circumference || circumference <= 0) {
+        alert('Please enter a valid circumference');
+        return;
+    }
+    
+    const size = findClosestSize(circumference, 'circumference');
+    displayResults(size);
+}
+
+function calculateFromDiameter() {
+    const diameter = parseFloat(document.getElementById('diameter').value);
+    if (!diameter || diameter <= 0) {
+        alert('Please enter a valid diameter');
+        return;
+    }
+    
+    const size = findClosestSize(diameter, 'diameter');
+    displayResults(size);
+}
+
+function displayResults(size) {
+    document.getElementById('usSize').textContent = size.us;
+    document.getElementById('indianSize').textContent = size.indian;
+    document.getElementById('euSize').textContent = size.eu;
+    document.getElementById('circumResult').textContent = size.circumference + ' mm';
+    document.getElementById('diameterResult').textContent = size.diameter + ' mm';
+    
+    document.getElementById('results').classList.remove('d-none');
+}
+
+function resetCalculator() {
+    document.getElementById('circumference').value = '';
+    document.getElementById('diameter').value = '';
+    document.getElementById('results').classList.add('d-none');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravi Jewellery | Premium Gold & Diamond Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Luxury Styling Overrides */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcfbfa;
+            color: #2c2c2c;
+        }
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+        :root {
+            --luxury-gold: #c5a059;
+            --dark-gold: #aa843d;
+            --charcoal: #1a1a1a;
+        }
+        .text-gold { color: var(--luxury-gold) !important; }
+        .bg-gold { background-color: var(--luxury-gold) !important; }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--charcoal);
+            color: #e5e5e5;
+            font-size: 0.85rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .top-bar a {
+            color: #e5e5e5;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .top-bar a:hover { color: var(--luxury-gold); }
+
+        /* Navbar */
+        .navbar {
+            padding: 15px 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--charcoal) !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: #444 !important;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.3s;
+        }
+        .navbar-toggler { border: none; }
+        .nav-link.active, .nav-link:hover {
+            color: var(--luxury-gold) !important;
+        }
+
+        /* Premium Buttons */
+        .btn-luxury {
+            background-color: var(--charcoal);
+            color: #fff;
+            border: 1px solid var(--charcoal);
+            border-radius: 0;
+            padding: 10px 28px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            background-color: var(--luxury-gold);
+            border-color: var(--luxury-gold);
+            color: #fff;
+        }
+        .btn-gold-action {
+            background-color: var(--luxury-gold);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .btn-gold-action:hover {
+            background-color: var(--dark-gold);
+            color: white;
+        }
+        .btn-outline-luxury {
+            border: 1px solid var(--luxury-gold);
+            color: var(--luxury-gold);
+            background: transparent;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .btn-outline-luxury:hover {
+            background-color: var(--luxury-gold);
+            color: white;
+        }
+
+        /* Hero Carousel */
+        .carousel-item {
+            height: min(78vh, 680px);
+            background-color: #000;
+        }
+        .hero-image {
+            object-fit: cover;
+            height: 100%;
+            opacity: 0.75;
+        }
+        .carousel-caption {
+            bottom: 20%;
+            text-shadow: 1px 1px 10px rgba(0,0,0,0.6);
+            background: rgba(0,0,0,.18);
+            padding: 24px 28px;
+            border-radius: 18px;
+            backdrop-filter: blur(3px);
+        }
+        .carousel-caption h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .carousel-caption p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        /* Category Section */
+        .category-card {
+            text-align: center;
+            overflow: hidden;
+            background: #fff;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 14px;
+            transition: all 0.4s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-color: var(--luxury-gold);
+        }
+        .category-card img {
+            border-radius: 4px;
+            transition: transform 0.5s;
+        }
+        .category-card:hover img {
+            transform: scale(1.03);
+        }
+        .category-card h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        /* Product Cards */
+        .product-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08) !important;
+        }
+        .product-card h5 {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: var(--charcoal);
+        }
+        .product-card p {
+            font-size: 0.9rem;
+            color: #666;
+            height: 42px;
+            overflow: hidden;
+        }
+
+        /* Gold Rate Section */
+        .rate-section {
+            background-color: var(--charcoal) !important;
+            border-top: 3px solid var(--luxury-gold);
+            border-bottom: 3px solid var(--luxury-gold);
+        }
+        .rate-box {
+            padding: 20px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        .rate-box:last-child { border-right: none; }
+
+        /* Feature Section */
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--luxury-gold);
+            margin-bottom: 15px;
+        }
+        .hero-spotlight {
+            background: linear-gradient(135deg, rgba(197,160,89,.15), rgba(255,255,255,.7));
+            border: 1px solid rgba(197,160,89,.2);
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+        @media (max-width: 992px) {
+            .carousel-caption { left: 1rem; right: 1rem; bottom: 10%; max-width: none; padding: 18px 20px; }
+            .carousel-caption h1 { font-size: 2.2rem; }
+            .carousel-caption p { font-size: 1rem; }
+            .carousel-control-prev, .carousel-control-next { display: none; }
+            .category-card { padding: 12px; }
+            .category-card h5 { font-size: 1rem; }
+            .product-card img { height: 240px !important; }
+        }
+        @media (max-width: 768px) {
+            .carousel-caption h1 { font-size: 1.8rem; }
+            .carousel-caption p { font-size: 0.95rem; }
+            .carousel-caption { padding: 14px 16px; bottom: 12%; }
+            .navbar .d-flex { flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+            .navbar .input-group { width: 100%; }
+            .navbar-nav { flex-direction: column; gap: 0.5rem; width: 100%; }
+            .btn-luxury { width: 100%; }
+            .category-card h5 { font-size: 0.95rem; }
+            .product-card img { height: 220px !important; }
+            .hero-spotlight { padding: 18px; }
+        }
+        @media (max-width: 576px) {
+            .carousel-item { height: 55vh; }
+            .carousel-caption { left: 0.75rem; right: 0.75rem; bottom: 6%; padding: 12px 14px; border-radius: 14px; }
+            .carousel-caption h1 { font-size: 1.5rem; }
+            .carousel-caption p { font-size: 0.9rem; }
+            .top-bar .row > div { margin-bottom: 6px; }
+            .navbar .container { padding-inline: 10px; }
+            .navbar-nav { padding-top: 8px; }
+            .navbar .d-flex { flex-wrap: wrap; gap: 8px; }
+            .navbar form { width: 100%; }
+            .navbar form .input-group { width: 100%; }
+            .btn-luxury { width: 100%; font-size: 0.95rem; padding: 0.75rem 1rem; }
+            .product-card { border-radius: 14px; }
+            .category-card { min-height: 220px; }
+            .hero-spotlight { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <span class="me-3">
+                    <i class="bi bi-telephone-fill text-gold me-1"></i> +91 9876543210
+                </span>
+                <span>
+                    <i class="bi bi-envelope-fill text-gold me-1"></i> support@ravijewe llery.com
+                </span>
+            </div>
+            <div class="col-md-6 text-center text-md-end small">
+                <a href="/track_order">Track Order</a>
+                <span class="mx-2 text-muted">|</span>
+                <a href="/gold_rate_today">Gold Rate Today</a>
+                <span class="mx-2 text-muted">|</span>
+                <a href="#">Store Locator</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fs-2" href="#">
+            <span class="text-gold">💎</span> RAVI JEWELLERY
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+                    <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                        <li><a class="dropdown-item" href="/product?category=Gold Jewellery">Gold Jewellery</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Diamond Jewellery">Diamond Jewellery</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Silver Jewellery">Silver Jewellery</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Platinum Jewellery">Platinum Jewellery</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Bridal Collection">Bridal Collection</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Men's Jewellery">Men's Jewellery</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Women's Jewellery">Women's Jewellery</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Kids Jewellery">Kids Jewellery</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/product?category=Rings">Rings</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Earrings">Earrings</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Chains">Chains</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Bangles">Bangles</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Mangalsutra">Mangalsutra</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Pendants">Pendants</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Anklets">Anklets</a></li>
+                        <li><a class="dropdown-item" href="/product?category=Nose Pins">Nose Pins</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
+                <li class="nav-item"><a class="nav-link" href="/custom_designer">Custom Designer</a></li>
+                <li class="nav-item"><a class="nav-link" href="/custom_design_request" style="color: #c5a059; font-weight: 600;">Design Request</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-3">
+                <form action="/search" method="GET" class="d-flex align-items-center m-0">
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="q" placeholder="Search jewellery..." class="form-control border-end-0" required>
+                        <button type="submit" class="btn btn-outline-secondary bg-white border-start-0 text-gold">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <a href="/wishlist" class="text-dark position-relative hover-gold">
+                    <i class="bi bi-heart fs-5"></i>
+                </a>
+                <a href="/cart" class="text-dark position-relative hover-gold">
+                    <i class="bi bi-cart fs-5"></i>
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-luxury py-1.5 px-3 fs-7">
+                    <i class="bi bi-person-circle me-1"></i> Login
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div id="heroSlider" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="{{ url_for('static', filename='css/images/banner1.png') }}" class="d-block w-100 hero-image" alt="Wedding">
+            <div class="carousel-caption">
+                <h1>Wedding Collection</h1>
+                <p>Discover Premium Gold Jewellery</p>
+                <a href="#" class="btn btn-luxury">Shop Now</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{{ url_for('static', filename='css/images/banner2.png') }}" class="d-block w-100 hero-image" alt="Diamond">
+            <div class="carousel-caption">
+                <h1>Diamond Collection</h1>
+                <p>Luxury You Deserve</p>
+                <a href="#" class="btn btn-luxury">Explore</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{{ url_for('static', filename='css/images/banner3.png') }}" class="d-block w-100 hero-image" alt="Offers">
+            <div class="carousel-caption">
+                <h1>Festival Offers</h1>
+                <p>Flat 25% Off Making Charges</p>
+                <a href="#" class="btn btn-luxury">Buy Now</a>
+            </div>
+        </div>
+    </div>
+    <!-- Category Tiles -->
+    <div class="container mt-5">
+        <h3 class="mb-4">Shop By Category</h3>
+        <div class="row g-3">
+            {% set categories = [
+                ('Gold Jewellery','css/images/category/gold.jpg'),
+                ('Diamond Jewellery','css/images/category/diamond.jpg'),
+                ('Silver Jewellery','css/images/category/silver.jpg'),
+                ('Platinum Jewellery','css/images/category/platinum.jpg'),
+                ('Bridal Collection','css/images/category/bridal.jpg'),
+                ("Men's Jewellery",'css/images/category/men jewellery.jpg'),
+                ("Women's Jewellery",'css/images/category/women jewellery.jpg'),
+                ('Kids Jewellery','css/images/category/kids jewellery.jpg'),
+                ('Rings','css/images/category/rings.jpg'),
+                ('Earrings','css/images/category/earrings.jpg'),
+                ('Chains','css/images/category/Chain.jpg'),
+                ('Bangles','css/images/category/Bangles.jpg'),
+                ('Mangalsutra','css/images/category/mangalsutr.jpg'),
+                ('Pendants','css/images/category/Pendants.jpg'),
+                ('Anklets','css/images/category/Anklets.jpg'),
+                ('Nose Pins','css/images/category/Nose Pins.jpg')
+            ] %}
+            {% for cat, img in categories %}
+            <div class="col-6 col-sm-4 col-md-3">
+                <a href="/product?category={{ cat | urlencode }}" class="text-decoration-none">
+                    <div class="category-card p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <div style="width:100%;height:120px;overflow:hidden;border-radius:10px;">
+                            <img src="{{ url_for('static', filename=img) }}" alt="{{ cat }}" class="category-image">
+                        </div>
+                        <h5 class="mt-3 mb-0">{{ cat }}</h5>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+</div>
+
+<!-- Special Features Section -->
+<section class="container py-5">
+    <div class="row g-4">
+        <!-- Virtual Try-On Card -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100" style="background: linear-gradient(135deg, #fffaf0, #f6e9cb);">
+                <div class="card-body p-5 text-center">
+                    <div style="font-size: 3.5rem; margin-bottom: 1rem;">🎥</div>
+                    <h3 class="fw-bold mb-3" style="color: #aa843d;">Virtual Try-On</h3>
+                    <p class="text-muted mb-4">Use your webcam to virtually try on earrings, necklaces, and rings in real-time with our AI-powered technology.</p>
+                    <ul class="list-unstyled text-muted small mb-4" style="text-align: left;">
+                        <li><i class="bi bi-check-circle" style="color: #aa843d;"></i> Real-time AR overlay</li>
+                        <li><i class="bi bi-check-circle" style="color: #aa843d;"></i> Multiple jewellery options</li>
+                        <li><i class="bi bi-check-circle" style="color: #aa843d;"></i> Works with webcam</li>
+                    </ul>
+                    <a href="/virtual_try_on" class="btn btn-lg" style="background-color: #aa843d; color: white; width: 100%;">
+                        <i class="bi bi-camera-video"></i> Start Try-On
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ring Size Calculator Card -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100" style="background: linear-gradient(135deg, #fff9ed, #f4e8c8);">
+                <div class="card-body p-5 text-center">
+                    <div style="font-size: 3.5rem; margin-bottom: 1rem;">💍</div>
+                    <h3 class="fw-bold mb-3" style="color: #aa843d;">Ring Size Calculator</h3>
+                    <p class="text-muted mb-4">Find your perfect ring size using circumference or diameter measurements. Get US, Indian & EU sizes instantly.</p>
+                    <ul class="list-unstyled text-muted small mb-4" style="text-align: left;">
+                        <li><i class="bi bi-check-circle" style="color: #aa843d;"></i> US & Indian sizes</li>
+                        <li><i class="bi bi-check-circle" style="color: #aa843d;"></i> Two measurement methods</li>
+                        <li><i class="bi bi-check-circle" style="color: #aa843d;"></i> Size chart reference</li>
+                    </ul>
+                    <a href="/ring_size_finder" class="btn btn-lg" style="background-color: #aa843d; color: white; width: 100%;">
+                        <i class="bi bi-diagram-2"></i> Calculate Size
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row g-3 hero-spotlight">
+        <div class="col-md-6">
+            <h4 class="fw-bold mb-2">Luxury craftsmanship, delivered with care</h4>
+            <p class="text-muted mb-0">From timeless bridal sets to modern everyday pieces, every order is handled with premium presentation and secure delivery.</p>
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-dark rounded-pill px-3 py-2">BIS Hallmarked</span>
+                <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Free Shipping</span>
+                <span class="badge bg-outline-secondary border rounded-pill px-3 py-2">Easy Returns</span>
+                <span class="badge bg-gold text-white rounded-pill px-3 py-2">Live Offers</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="card border-0 shadow-sm p-4" style="background:linear-gradient(135deg,#fff9ed,#f4e8c8);border-radius:24px;">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h3 class="mb-2">Premium Custom Designer</h3>
+                <p class="mb-0 text-muted">Create your own luxury ring with live preview, making-charge estimate, investment insight, and jewellery care guidance in one beautiful experience.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="/custom_designer" class="btn btn-gold-action btn-lg">Open Designer Studio</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="appointment" class="container py-5 border-top">
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100" style="background: linear-gradient(135deg, #fff9ed 0%, #f7ebd8 100%);">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; background: #aa843d; color: #fff; font-size: 1.5rem;">📅</div>
+                        <div>
+                            <h3 class="fw-bold mb-1" style="color: #aa843d;">Book a Private Store Visit</h3>
+                            <p class="mb-0 text-muted">Reserve a premium consultation for bridal previews, custom jewellery planning, and exclusive collections.</p>
+                        </div>
+                    </div>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    <div class="mb-4">
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ 'info' if category == 'message' else category }} rounded-3 border-0 mb-2">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+
+                    <form action="/book_appointment" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" name="full_name" class="form-control rounded-3" placeholder="Enter your name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" name="email" class="form-control rounded-3" placeholder="you@example.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone</label>
+                            <input type="tel" name="phone" class="form-control rounded-3" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Preferred Date</label>
+                            <input type="date" name="preferred_date" class="form-control rounded-3" min="{{ today_date }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Preferred Time Slot</label>
+                            <select name="preferred_time" class="form-select rounded-3" required>
+                                <option value="">Choose a slot</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="06:30 PM">06:30 PM</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Notes</label>
+                            <textarea name="notes" rows="3" class="form-control rounded-3" placeholder="Tell us about the collection, occasion, or design ideas you’d like to explore."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-gold-action btn-lg w-100">Request Appointment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 h-100" style="background: #111; color: #fff;">
+                <div class="card-body p-4 p-lg-5">
+                    <h4 class="fw-bold mb-3">Why book a visit?</h4>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-gold me-2"></i> Private consultation with our design experts</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-gold me-2"></i> Preview bridal, diamond, and custom collections</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-gold me-2"></i> Personalised guidance for gifting or occasion shopping</li>
+                        <li><i class="bi bi-check-circle-fill text-gold me-2"></i> Flexible appointment slots across the week</li>
+                    </ul>
+                    <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
+                        <p class="mb-1 fw-semibold">Store Address</p>
+                        <p class="mb-1 text-white-50">123 Regal Avenue, Jaipur</p>
+                        <p class="mb-0 text-white-50">Mon–Sat · 10:00 AM to 7:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 border-top">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Featured Collection</h2>
+        <div class="text-gold mb-2">♦ ♦ ♦</div>
+        <p class="text-muted text-uppercase small tracking-wider">Most Loved Jewellery</p>
+    </div>
+
+    <div class="row g-4">
+        {% for p in products %}
+        <div class="col-3 col-md-3 col-lg-3">
+            <div class="card product-card shadow-sm h-100">
+                <img src="{{ product_image_url(p.image) }}" class="card-img-top product-image img-fluid" alt="{{ p.product_name }}">
+                <div class="card-body d-flex flex-column text-center p-4">
+                    <h5>{{ p.product_name }}</h5>
+                    <p class="card-text text-muted mb-3">{{ p.description }}</p>
+                    <h4 class="text-gold fw-bold mt-auto mb-3">₹ {{ p.price }}</h4>
+                    
+                    <div class="d-grid gap-2">
+                        <form action="/add_to_cart/{{ p.product_id }}" method="POST" class="m-0">
+                            <button type="submit" class="btn btn-gold-action w-100 py-2">
+                                <i class="bi bi-cart-plus-fill me-2"></i> Add to Cart
+                            </button>
+                        </form>
+                        <a href="/add_wishlist/{{ p.product_id }}" class="btn btn-outline-luxury py-2">
+                            <i class="bi bi-heart-fill me-2"></i> Wishlist
+                        </a>
+                        <a href="/product/{{ p.product_id }}" class="btn btn-light text-dark btn-sm mt-1 py-2 border">
+                            <i class="bi bi-eye-fill me-2"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="rate-section bg-dark text-white py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 rate-box">
+                <h5 class="text-uppercase tracking-wider text-muted small mb-2">22K Gold</h5>
+                <h2 class="text-gold fw-bold mb-0">₹9,250 <span class="fs-6 fw-normal text-white">/ Gram</span></h2>
+            </div>
+            <div class="col-md-4 rate-box">
+                <h5 class="text-uppercase tracking-wider text-muted small mb-2">24K Gold</h5>
+                <h2 class="text-gold fw-bold mb-0">₹10,100 <span class="fs-6 fw-normal text-white">/ Gram</span></h2>
+            </div>
+            <div class="col-md-4 rate-box">
+                <h5 class="text-uppercase tracking-wider text-muted small mb-2">Silver</h5>
+                <h2 class="text-gold fw-bold mb-0">₹118 <span class="fs-6 fw-normal text-white">/ Gram</span></h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Why Choose Royal Jewellery</h2>
+        <div class="text-gold mb-2">♦ ♦ ♦</div>
+    </div>
+    <div class="row g-4 text-center">
+        <div class="col-md-3 col-6">
+            <div class="p-3">
+                <i class="bi bi-patch-check-fill feature-icon"></i>
+                <h5 class="fw-semibold mt-2">BIS Hallmark</h5>
+                <p class="text-muted small">100% Certified Purity</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3">
+                <i class="bi bi-truck feature-icon"></i>
+                <h5 class="fw-semibold mt-2">Free Shipping</h5>
+                <p class="text-muted small">Safe & Insured Delivery</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3">
+                <i class="bi bi-arrow-repeat feature-icon"></i>
+                <h5 class="fw-semibold mt-2">Easy Returns</h5>
+                <p class="text-muted small">7 Days Insured Return</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3">
+                <i class="bi bi-shield-lock feature-icon"></i>
+                <h5 class="fw-semibold mt-2">Secure Payment</h5>
+                <p class="text-muted small">Fully Encrypted Checkout</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-black text-white pt-5 pb-3 border-top border-secondary">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h3 class="text-gold mb-3 fw-bold">ROYAL JEWELLERY</h3>
+                <p class="text-muted fs-6">Premium Gold & Diamond Jewellery handcrafted for your special moments.</p>
+            </div>
+            <div class="col-md-4">
+                <h5 class="text-uppercase tracking-wider mb-3 small fw-bold text-gold">Quick Links</h5>
+                <ul class="list-unstyled text-muted fs-6 lh-lg">
+                    <li><a href="#" class="text-reset text-decoration-none">Home</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none">Products</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none">Cart</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none">Wishlist</a></li>
+                    <li><a href="/contact" class="text-reset text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5 class="text-uppercase tracking-wider mb-3 small fw-bold text-gold">Contact Us</h5>
+                <p class="text-muted mb-2">📞 +91 9876543210</p>
+                <p class="text-muted">✉ support@royaljewellery.com</p>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="text-center text-muted small">
+            © 2026 Royal Jewellery. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<div class="chatbot-float" id="chatbotFloat">
+    <button class="chatbot-toggle" onclick="toggleChat()"><i class="bi bi-chat-dots-fill"></i></button>
+    <div class="chatbot-panel" id="chatbotPanel">
+        <div class="chatbot-header">Royal Assistant</div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chat-msg bot">Hello! I can help with products, orders, and coupons.</div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatInput" placeholder="Type a message...">
+            <button onclick="sendChatMessage()">Send</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.chatbot-float{position:fixed;right:20px;bottom:20px;z-index:9999;}
+.chatbot-toggle{border:none;background:linear-gradient(135deg,#c5a059,#aa843d);color:#fff;border-radius:50%;width:56px;height:56px;font-size:1.25rem;box-shadow:0 10px 25px rgba(0,0,0,.2);} 
+.chatbot-panel{display:none;width:320px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.2);overflow:hidden;margin-bottom:10px;} 
+.chatbot-header{background:#111;color:#fff;padding:12px 14px;font-weight:600;} 
+.chatbot-body{padding:12px;max-height:260px;overflow:auto;background:#faf7f2;} 
+.chat-msg{padding:8px 10px;border-radius:10px;margin-bottom:8px;font-size:.92rem;} .chat-msg.bot{background:#f3e8c9;color:#5a4517;} .chat-msg.user{background:#111;color:#fff;text-align:right;} .chatbot-footer{display:flex;gap:8px;padding:10px;border-top:1px solid #eee;} .chatbot-footer input{flex:1;padding:8px 10px;border:1px solid #ddd;border-radius:8px;} .chatbot-footer button{width:auto;padding:8px 12px;border:none;border-radius:8px;background:#c5a059;color:#fff;}
+</style>
+<script>
+function toggleChat(){const panel=document.getElementById('chatbotPanel');panel.style.display=panel.style.display==='block'?'none':'block';}
+function sendChatMessage(){const input=document.getElementById('chatInput');const body=document.getElementById('chatbotBody');const text=input.value.trim();if(!text)return;body.innerHTML+=`<div class='chat-msg user'>${text}</div>`;const reply=replyTo(text);body.innerHTML+=`<div class='chat-msg bot'>${reply}</div>`;body.scrollTop=body.scrollHeight;input.value='';}
+function replyTo(text){const t=text.toLowerCase();if(t.includes('coupon'))return 'Use ROYAL10 or GOLD15 for instant savings.';if(t.includes('order'))return 'You can track your orders from the Orders section after checkout.';if(t.includes('wishlist'))return 'Wishlist is available from the heart icon on the homepage.';if(t.includes('price'))return 'Cart totals include subtotal, GST, and any applied coupon discount.';return 'I can help with products, carts, orders, and coupons.';}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

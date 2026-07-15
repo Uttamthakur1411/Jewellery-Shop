@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="text-center mb-4">
+                        <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#f8ecd4; color:#8a5a00;">
+                            <i class="bi bi-gem me-1"></i> Bespoke Jewellery Studio
+                        </span>
+                        <h1 class="fw-bold mb-2" style="color: #aa843d;">Create Your Dream Piece</h1>
+                        <p class="text-muted mb-0">Share your vision, upload your inspiration, and let our design team guide you to a stunning custom creation.</p>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" class="mt-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="jewelry_type" class="form-label fw-600">Jewellery Type *</label>
+                                <select class="form-select form-select-lg border-0 shadow-sm" name="jewelry_type" id="jewelry_type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Ring">Ring</option>
+                                    <option value="Necklace">Necklace</option>
+                                    <option value="Earrings">Earrings</option>
+                                    <option value="Bracelet">Bracelet</option>
+                                    <option value="Anklet">Anklet</option>
+                                    <option value="Pendant">Pendant</option>
+                                    <option value="Bangle">Bangle</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="budget" class="form-label fw-600">Budget (in Rs.) *</label>
+                                <input type="number" class="form-control form-control-lg border-0 shadow-sm" name="budget" id="budget"
+                                       step="1000" min="5000" required placeholder="Enter your budget">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="sketch_image" class="form-label fw-600">Upload Your Sketch *</label>
+                                <input type="file" class="form-control form-control-lg border-0 shadow-sm" name="sketch_image" id="sketch_image"
+                                       accept="image/*" required>
+                                <small class="text-muted">Upload a clear sketch or photo of your idea (JPG, PNG)</small>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="reference_image" class="form-label fw-600">Reference Image (Optional)</label>
+                                <input type="file" class="form-control form-control-lg border-0 shadow-sm" name="reference_image" id="reference_image"
+                                       accept="image/*">
+                                <small class="text-muted">Add a reference for stones, style, or similar designs</small>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="description" class="form-label fw-600">Design Description *</label>
+                                <textarea class="form-control form-control-lg border-0 shadow-sm" name="description" id="description"
+                                          rows="5" required placeholder="Describe your design in detail..."></textarea>
+                                <small class="text-muted">Include material, stone, size, style preferences, and any special touches</small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-lg rounded-pill" style="background-color: #aa843d; color: white; font-weight: 600;">
+                                <i class="bi bi-send me-2"></i> Submit Design Request
+                            </button>
+                            <a href="/my_design_requests" class="btn btn-outline-secondary rounded-pill">
+                                <i class="bi bi-eye me-2"></i> View My Requests
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 rounded-4 shadow-sm h-100" style="background: linear-gradient(135deg, #fffaf1 0%, #f7ebd8 100%);">
+                <div class="card-body p-4 p-lg-5">
+                    <h5 class="fw-bold mb-3" style="color: #aa843d;">How it works</h5>
+                    <div class="d-flex align-items-start mb-3">
+                        <span class="step-badge me-3">1</span>
+                        <div>
+                            <h6 class="fw-semibold mb-1">Share your idea</h6>
+                            <p class="small text-muted mb-0">Tell us the jewellery type, budget, and style you love.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-3">
+                        <span class="step-badge me-3">2</span>
+                        <div>
+                            <h6 class="fw-semibold mb-1">Upload inspiration</h6>
+                            <p class="small text-muted mb-0">Add sketches or reference images to help us understand your design.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <span class="step-badge me-3">3</span>
+                        <div>
+                            <h6 class="fw-semibold mb-1">Receive a custom quote</h6>
+                            <p class="small text-muted mb-0">Our team will review your request and send a tailored quote.</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="rounded-4 p-3" style="background: rgba(255,255,255,0.75);">
+                        <h6 class="fw-bold mb-2">What we’ll need</h6>
+                        <ul class="small text-muted mb-0 ps-3">
+                            <li>Preferred metal and stone</li>
+                            <li>Approximate size or fit</li>
+                            <li>Any design inspirations</li>
+                            <li>Your preferred budget</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select {
+        border-radius: 14px;
+        padding: 0.8rem 1rem;
+    }
+    .step-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #aa843d;
+        color: white;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+</style>
+{% endblock %}

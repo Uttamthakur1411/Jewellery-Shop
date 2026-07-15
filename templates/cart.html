@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Ravi Jewellery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #fcfbfa;
+            font-family: 'Poppins', sans-serif;
+            color: #2c2c2c;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold {
+            color: #c5a059 !important;
+        }
+
+        /* Cart Item Card Styling */
+        .cart-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.04);
+            border: 1px solid #f2e2ce;
+            transition: all 0.3s ease;
+        }
+
+        .cart-card:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        }
+
+        .product-img {
+            border-radius: 12px;
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: #aa843d;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Premium Quantity Controls */
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            background: #f8f6f2;
+            border: 1px solid #eaeaea;
+            border-radius: 50px;
+            padding: 4px 12px;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            color: #666;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .qty-btn:hover {
+            color: #c5a059;
+        }
+
+        .qty-number {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Order Summary Card */
+        .summary-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.04);
+            border: 1px solid #f2e2ce;
+            position: sticky;
+            top: 100px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #c5a059, #aa843d);
+            color: #fff !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <h2 class="mb-5 font-serif fw-bold text-center">
+        🛒 Your Shopping Cart
+    </h2>
+
+    {% if items %}
+    <div class="row g-4">
+        
+        <div class="col-lg-8">
+            {% for item in items %}
+            <div class="cart-card" id="product-row-{{ item.product_id }}">
+                <div class="row align-items-center g-3">
+                    
+                    <div class="col-md-2 col-4 text-center">
+                        <img src="{{ product_image_url(item.image) }}" class="product-img" alt="Product">
+                    </div>
+
+                    <div class="col-md-3 col-8">
+                        <h5 class="font-serif fw-bold mb-1">{{ item.product_name }}</h5>
+                        <small class="text-muted text-uppercase tracking-wider fs-7">Premium Design</small>
+                    </div>
+
+                    <div class="col-md-2 col-4 text-md-center">
+                        <span class="text-muted d-block d-md-none small">Price</span>
+                        <p class="price mb-0">
+                            ₹ <span id="price-{{ item.product_id }}">{{ item.price }}</span>
+                        </p>
+                    </div>
+
+                    <div class="col-md-3 col-5 text-center">
+                        <span class="text-muted d-block small mb-1 d-md-none">Quantity</span>
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn" onclick="updateQty('{{ item.product_id }}', 'minus')">
+                                <i class="bi bi-dash-lg"></i>
+                            </button>
+                            <span class="qty-number" id="qty-{{ item.product_id }}">{{ item.quantity }}</span>
+                            <button type="button" class="qty-btn" onclick="updateQty('{{ item.product_id }}', 'plus')">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 col-3 text-end text-md-center">
+                        <a href="/remove_cart/{{ item.cart_id }}" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                            <i class="bi bi-trash3-fill"></i> <span class="d-none d-md-inline">Remove</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="summary-card">
+                <h4 class="font-serif fw-bold mb-4 border-bottom pb-3">Order Summary</h4>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Subtotal</span>
+                    <span class="fw-semibold text-dark" id="summary-subtotal">₹ {{ subtotal }}</span>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">GST (3%)</span>
+                    <span class="fw-semibold text-dark" id="summary-gst">₹ {{ gst }}</span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Coupon Discount</span>
+                    <span class="text-success fw-semibold" id="summary-discount">{% if discount > 0 %}-₹ {{ discount }}{% else %}₹ 0{% endif %}</span>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Shipping Charges</span>
+                    <span class="text-success fw-semibold">FREE</span>
+                </div>
+
+                <form action="/apply_coupon" method="POST" class="mb-3">
+                    <label class="form-label small text-muted">Coupon Code</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="coupon_code" value="{{ coupon_code }}" placeholder="ROYAL10 or GOLD15">
+                        <button class="btn btn-gold" type="submit">Apply</button>
+                    </div>
+                </form>
+                
+                <hr class="border-secondary opacity-25 my-4">
+                
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="fw-bold fs-5 font-serif">Grand Total</span>
+                    <span class="fw-bold fs-5 text-gold" id="summary-total">₹ {{ grand_total }}</span>
+                </div>
+                
+                <a href="/checkout" class="btn btn-gold btn-lg w-100 py-3">
+                    Proceed To Checkout <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+        <div class="mb-4">
+            <i class="bi bi-bag-x text-muted display-1"></i>
+        </div>
+        <h3 class="font-serif fw-bold">Your Cart is Empty</h3>
+        <p class="text-muted">Explore our exclusive collections to add luxury to your lifestyle.</p>
+        <a href="/" class="btn btn-gold px-4 py-2 mt-3">Continue Shopping</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function updateQty(productId, action) {
+    // Sending requests to Flask backend route: /update_cart_quantity
+    fetch('/update_cart_quantity', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ product_id: productId, action: action })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            if (data.new_quantity === 0) {
+                // Remove the product card element completely if quantity drops to 0
+                const itemRow = document.getElementById(`product-row-${productId}`);
+                if (itemRow) {
+                    itemRow.remove();
+                }
+                // Reload the page if the cart is completely empty to display the Empty State view
+                if (data.subtotal === 0) {
+                    window.location.reload();
+                }
+            } else {
+                // Dynamically update the product quantity counter element on screen
+                document.getElementById(`qty-${productId}`).innerText = data.new_quantity;
+            }
+            
+            // Live update values inside the right-side summary card
+            document.getElementById('summary-subtotal').innerText = '₹ ' + data.subtotal;
+            document.getElementById('summary-gst').innerText = '₹ ' + data.gst;
+            document.getElementById('summary-total').innerText = '₹ ' + data.grand_total;
+            const discountEl = document.getElementById('summary-discount');
+            if (discountEl) {
+                discountEl.innerText = data.discount > 0 ? '-₹ ' + data.discount : '₹ 0';
+            }
+        } else {
+            console.error("Failed to update cart: " + data.message);
+        }
+    })
+    .catch(error => console.error('Error updating quantity:', error));
+}
+</script>
+
+</body>
+</html>
