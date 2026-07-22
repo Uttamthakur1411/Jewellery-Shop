@@ -991,31 +991,6 @@ def ensure_appointment_bookings_table():
     conn.close()
     return True
 
-# Safe helper to ensure requests table exists
-def ensure_password_change_requests_table():
-    conn = get_connection()
-    if conn:
-        try:
-            cur = conn.cursor()
-            cur.execute("""
-                CREATE TABLE IF NOT EXISTS password_change_requests (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
-                    user_id INT NOT NULL,
-                    email VARCHAR(255) NOT NULL,
-                    new_password_hash VARCHAR(255) NOT NULL,
-                    status VARCHAR(50) DEFAULT 'pending',
-                    admin_note TEXT DEFAULT NULL,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-                )
-            """)
-            conn.commit()
-            cur.close()
-        except Exception as e:
-            print("[DB TABLE CREATION ERROR]:", e)
-        finally:
-            conn.close()
-
-
 @app.route('/forgot_password', methods=['GET', 'POST'])
 @app.route('/request_password_change', methods=['GET', 'POST'])
 def request_password_change():
@@ -1037,16 +1012,8 @@ def request_password_change():
             ensure_password_change_requests_table()
             cur = conn.cursor()
             
-            # Query user
-# Purani Line:
-# cur.execute('SELECT id, email FROM users WHERE LOWER(email)=%s', (email,))
-
-# Nayi Updated Line (Trimmed):
-cur.execute('SELECT id, email FROM users WHERE LOWER(TRIM(email)) = %s', (email.strip().lower(),))
-
-
-
-
+            # Line 1045 Fix
+            cur.execute('SELECT id, email FROM users WHERE LOWER(TRIM(email)) = %s', (email.strip().lower(),))
             user = cur.fetchone()
 
             if not user:
@@ -1055,7 +1022,6 @@ cur.execute('SELECT id, email FROM users WHERE LOWER(TRIM(email)) = %s', (email.
                 conn.close()
                 return redirect('/request_password_change')
 
-            # Tuple / Dict safe parsing
             if isinstance(user, dict):
                 u_id = user.get('id')
                 u_email = user.get('email')
@@ -1083,7 +1049,6 @@ cur.execute('SELECT id, email FROM users WHERE LOWER(TRIM(email)) = %s', (email.
                 except Exception:
                     pass
             print("[RESET REQ ERROR]:", e)
-            # Exact Error screen par dikhane ke liye
             flash(f'System Error: {str(e)}', 'danger')
             return redirect('/request_password_change')
 
