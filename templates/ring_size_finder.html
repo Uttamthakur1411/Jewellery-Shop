@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    :root {
+        --bg-master: #FAF8F5;
+        --panel-bg: #FFFFFF;
+        --gold-primary: #B89028;
+        --gold-dark: #8A6816;
+        --gold-light: #F7F4EB;
+        --gold-gradient: linear-gradient(135deg, #DFBA5B 0%, #B89028 50%, #916F1F 100%);
+        --border-subtle: #EBEAE4;
+        --text-main: #1A1A18;
+        --text-sub: #3A3834;
+        --text-muted: #8E8B82;
+    }
+
+    .calculator-container {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--text-main);
+    }
+
+    .serif-title {
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: -0.01em;
+        color: var(--text-main);
+    }
+
+    /* Outer Container Card Redesign */
+    .premium-card {
+        background: var(--panel-bg);
+        border: 1px solid var(--border-subtle);
+        border-radius: 28px;
+        box-shadow: 0 20px 50px rgba(184, 144, 40, 0.04);
+        padding: 50px;
+    }
+
+    /* Elegant Method Inner Cards */
+    .method-card {
+        background: #FCFAF8;
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 30px;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .method-card:hover {
+        border-color: rgba(184, 144, 40, 0.4);
+        background: #FFFFFF;
+        box-shadow: 0 12px 30px rgba(184, 144, 40, 0.06);
+        transform: translateY(-2px);
+    }
+
+    /* Luxury Form Input Architecture */
+    .form-label-premium {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-sub);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control-premium {
+        border: 1px solid #C1BEB5;
+        border-radius: 12px;
+        padding: 14px 18px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-main);
+        text-align: left !important; /* Fixed: Text aligned perfectly left like luxury sites */
+        background-color: #FFFFFF;
+        transition: all 0.25s ease;
+    }
+
+    .form-control-premium:focus {
+        border-color: var(--gold-primary);
+        box-shadow: 0 0 0 4px rgba(184, 144, 40, 0.1);
+        outline: 0;
+        background-color: #FFFFFF;
+    }
+
+    /* Buttons Matrix */
+    .btn-gold {
+        background: var(--gold-gradient);
+        color: #FFFFFF !important;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 24px;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+        box-shadow: 0 6px 20px rgba(184, 144, 40, 0.25);
+        transform: translateY(-1px);
+    }
+
+    .btn-outline-premium {
+        background: transparent;
+        border: 1px solid #C1BEB5;
+        color: var(--text-sub);
+        border-radius: 12px;
+        padding: 14px 24px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: all 0.25s ease;
+    }
+
+    .btn-outline-premium:hover {
+        border-color: var(--gold-primary);
+        color: var(--gold-primary);
+        background: var(--gold-light);
+    }
+
+    /* Results Dashboard Display */
+    .result-display-panel {
+        background: var(--gold-light);
+        border: 1px solid rgba(184, 144, 40, 0.2);
+        border-radius: 20px;
+        padding: 35px;
+    }
+
+    .size-score-card {
+        background: #FFFFFF;
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 20px;
+    }
+
+    /* Luxury Fine-line Table Grid */
+    .table-premium {
+        vertical-align: middle;
+    }
+
+    .table-premium thead {
+        background: #FDFDFD;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .table-premium th {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-sub);
+        padding: 16px 12px;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .table-premium td {
+        font-size: 0.88rem;
+        padding: 14px 12px;
+        color: var(--text-main);
+        border-bottom: 1px solid #F3F1EC;
+    }
+
+    .table-premium tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Alert Guidelines Info Box */
+    .tips-box {
+        background: #F4F6F9;
+        border-left: 4px solid #3A73B6;
+        border-radius: 12px;
+        padding: 24px;
+    }
+
+    @media (max-width: 768px) {
+        .premium-card { padding: 30px 20px; }
+        .method-card { padding: 24px 20px; }
+    }
+</style>
+
+<div class="container py-4 py-md-5 calculator-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            <div class="premium-card">
+                
+                <!-- Main Header Shell -->
+                <div class="text-center mb-5">
+                    <h1 class="serif-title fw-bold fs-1 mb-2">Ring Size Calculator</h1>
+                    <p class="text-muted small mb-0" style="font-size: 0.95rem; max-width: 500px; margin: 0 auto;">
+                        Determine your accurate signature ring scaling via precise industrial metrics.
+                    </p>
+                </div>
+
+                <!-- Dual Calculation Track Deck -->
+                <div class="row g-4 mb-5">
+                    <!-- Method 1 Card -->
+                    <div class="col-md-6">
+                        <div class="method-card h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">Method 1: Circumference</h5>
+                                <p class="small text-muted mb-4">Wrap thread around your targeted finger joint.</p>
+                                <div class="mb-4">
+                                    <label for="circumference" class="form-label-premium">Circumference Value (mm)</label>
+                                    <input type="number" class="form-control form-control-premium w-100 mt-1" 
+                                           id="circumference" placeholder="e.g., 54.4" step="0.1">
+                                </div>
+                            </div>
+                            <button class="btn btn-gold w-100" onclick="calculateFromCircumference()">Calculate Size</button>
+                        </div>
+                    </div>
+
+                    <!-- Method 2 Card -->
+                    <div class="col-md-6">
+                        <div class="method-card h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">Method 2: Inner Diameter</h5>
+                                <p class="small text-muted mb-4">Measure the direct edge-to-edge inner diameter.</p>
+                                <div class="mb-4">
+                                    <label for="diameter" class="form-label-premium">Diameter Value (mm)</label>
+                                    <input type="number" class="form-control form-control-premium w-100 mt-1" 
+                                           id="diameter" placeholder="e.g., 17.3" step="0.1">
+                                </div>
+                            </div>
+                            <button class="btn btn-gold w-100" onclick="calculateFromDiameter()">Calculate Size</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Results Presentation Engine -->
+                <div id="results" class="d-none animate-fade-in">
+                    <div class="result-display-panel mb-4">
+                        <h5 class="fw-bold text-center mb-4 serif-title fs-4">Calculated Measurement Matrix</h5>
+                        
+                        <div class="row g-3 text-center mb-4">
+                            <div class="col-6">
+                                <div class="size-score-card">
+                                    <span class="text-muted small d-block mb-1">US Standard Size</span>
+                                    <p class="fw-bold m-0" style="font-size: 2.2rem; color: var(--gold-dark); line-height: 1.1;" id="usSize">-</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="size-score-card">
+                                    <span class="text-muted small d-block mb-1">Indian Standard Size</span>
+                                    <p class="fw-bold m-0" style="font-size: 2.2rem; color: var(--gold-dark); line-height: 1.1;" id="indianSize">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-bottom opacity-25 my-3" style="border-color: var(--gold-primary);"></div>
+                        
+                        <div class="row g-2 text-center">
+                            <div class="col-4">
+                                <span class="text-muted d-block small mb-0">Circumference</span>
+                                <span class="fw-bold text-dark fs-6" id="circumResult">-</span>
+                            </div>
+                            <div class="col-4">
+                                <span class="text-muted d-block small mb-0">Diameter</span>
+                                <span class="fw-bold text-dark fs-6" id="diameterResult">-</span>
+                            </div>
+                            <div class="col-4">
+                                <span class="text-muted d-block small mb-0">EU Scale</span>
+                                <span class="fw-bold text-dark fs-6" id="euSize">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-premium w-100 btn-lg mb-5" onclick="resetCalculator()"><i class="bi bi-arrow-counterclockwise"></i> Calculate Another</button>
+                </div>
+
+                <!-- Clean Matrix Scale Reference Chart -->
+                <div class="my-5">
+                    <h5 class="fw-bold mb-3 serif-title fs-4">Ring Size Chart Reference</h5>
+                    <div class="table-responsive border rounded-3 overflow-hidden">
+                        <table class="table table-premium table-hover m-0 text-center">
+                            <thead>
+                                <tr>
+                                    <th>US Scale</th>
+                                    <th>Indian Scale</th>
+                                    <th>EU Scale</th>
+                                    <th>Diameter (mm)</th>
+                                    <th>Circumference (mm)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>4</td><td>7</td><td>47</td><td>14.9</td><td>46.9</td></tr>
+                                <tr><td>5</td><td>8</td><td>49</td><td>15.3</td><td>48.1</td></tr>
+                                <tr><td>6</td><td>10</td><td>52</td><td>16.5</td><td>51.8</td></tr>
+                                <tr><td>7</td><td>12</td><td>54</td><td>17.1</td><td>53.7</td></tr>
+                                <tr><td>8</td><td>14</td><td>57</td><td>18.2</td><td>57.2</td></tr>
+                                <tr><td>9</td><td>16</td><td>59</td><td>18.9</td><td>59.3</td></tr>
+                                <tr><td>10</td><td>18</td><td>62</td><td>19.4</td><td>60.9</td></tr>
+                                <tr><td>11</td><td>20</td><td>64</td><td>20.7</td><td>65.0</td></tr>
+                                <tr><td>12</td><td>22</td><td>67</td><td>21.3</td><td>66.9</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Guidelines Alert Info Strip -->
+                <div class="tips-box mt-4">
+                    <h6 class="fw-bold text-dark d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-info-circle-fill text-primary"></i> Precision Sizing Guidelines:
+                    </h6>
+                    <ul class="mb-0 small text-secondary ps-3" style="line-height: 1.6;">
+                        <li>Execute measurements under room temperature environments to prevent knuckle expanding vectors.</li>
+                        <li>Evening calibration generates high precision margins due to daily natural blood velocity levels.</li>
+                        <li>Ensure the mapped circumference fits seamlessly across tracking knuckle joints with elastic thread comfort.</li>
+                        <li>When tracking directly between two adjacent sizes, select the higher sizing configuration.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Ring size data mapping
+const sizeChart = [
+    { us: 4, indian: 7, eu: 47, diameter: 14.9, circumference: 46.9 },
+    { us: 4.5, indian: 8, eu: 49, diameter: 15.3, circumference: 48.1 },
+    { us: 5, indian: 9, eu: 50, diameter: 15.7, circumference: 49.3 },
+    { us: 5.5, indian: 10, eu: 52, diameter: 16.1, circumference: 50.6 },
+    { us: 6, indian: 11, eu: 52, diameter: 16.5, circumference: 51.8 },
+    { us: 6.5, indian: 12, eu: 53, diameter: 16.9, circumference: 53.1 },
+    { us: 7, indian: 13, eu: 54, diameter: 17.3, circumference: 54.4 },
+    { us: 7.5, indian: 14, eu: 55, diameter: 17.7, circumference: 55.6 },
+    { us: 8, indian: 15, eu: 57, diameter: 18.1, circumference: 56.8 },
+    { us: 8.5, indian: 16, eu: 58, diameter: 18.5, circumference: 58.1 },
+    { us: 9, indian: 17, eu: 59, diameter: 18.9, circumference: 59.3 },
+    { us: 9.5, indian: 18, eu: 60, diameter: 19.3, circumference: 60.6 },
+    { us: 10, indian: 19, eu: 62, diameter: 19.7, circumference: 61.8 },
+    { us: 10.5, indian: 20, eu: 63, diameter: 20.1, circumference: 63.1 },
+    { us: 11, indian: 21, eu: 64, diameter: 20.6, circumference: 64.7 },
+    { us: 12, indian: 22, eu: 67, diameter: 21.3, circumference: 66.9 }
+];
+
+function findClosestSize(measurement, type) {
+    let closest = sizeChart[0];
+    let minDiff = Math.abs(sizeChart[0][type] - measurement);
+    
+    for (let size of sizeChart) {
+        let diff = Math.abs(size[type] - measurement);
+        if (diff < minDiff) {
+            minDiff = diff;
+            closest = size;
+        }
+    }
+    return closest;
+}
+
+function calculateFromCircumference() {
+    const circumference = parseFloat(document.getElementById('circumference').value);
+    if (!circumference || circumference <= 0) {
+        alert('Please enter a valid circumference');
+        return;
+    }
+    
+    const size = findClosestSize(circumference, 'circumference');
+    displayResults(size);
+}
+
+function calculateFromDiameter() {
+    const diameter = parseFloat(document.getElementById('diameter').value);
+    if (!diameter || diameter <= 0) {
+        alert('Please enter a valid diameter');
+        return;
+    }
+    
+    const size = findClosestSize(diameter, 'diameter');
+    displayResults(size);
+}
+
+function displayResults(size) {
+    document.getElementById('usSize').textContent = size.us;
+    document.getElementById('indianSize').textContent = size.indian;
+    document.getElementById('euSize').textContent = size.eu;
+    document.getElementById('circumResult').textContent = size.circumference + ' mm';
+    document.getElementById('diameterResult').textContent = size.diameter + ' mm';
+    
+    document.getElementById('results').classList.remove('d-none');
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function resetCalculator() {
+    document.getElementById('circumference').value = '';
+    document.getElementById('diameter').value = '';
+    document.getElementById('results').classList.add('d-none');
+}
+</script>
+{% endblock %}

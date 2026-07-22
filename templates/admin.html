@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Ravi Jewellery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #f8f2e6 0%, #efe1bf 100%); color: #2f251c; }
+        .card { border: none; border-radius: 20px; box-shadow: 0 14px 40px rgba(0,0,0,0.08); }
+        .table th { background: #f4e8cf; color: #5f451d; }
+        .badge-soft { padding: 6px 10px; border-radius: 999px; font-weight: 600; }
+        .hero-panel { background: linear-gradient(135deg, #1f1a16, #48361d); color: white; }
+        .stat-pill { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 12px; }
+        .section-title { color: #4b3418; font-weight: 700; }
+        .booking-card { background: linear-gradient(135deg, #fff9ee 0%, #f5e7c7 100%); border: 1px solid #e4cf9f; }
+        .booking-chip { background: #aa843d; color: white; border-radius: 999px; padding: 6px 10px; font-weight: 600; }
+        .booking-chip.pending { background: #d68d16; }
+        .booking-chip.confirmed { background: #2f7d4f; }
+        .booking-chip.cancelled { background: #b5483f; }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="hero-panel card p-4 p-lg-5 mb-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+            <div>
+                <p class="mb-2 text-uppercase small fw-semibold" style="letter-spacing: 0.2em; color: #e3c47a;">Luxury Operations</p>
+                <h2 class="mb-2">Admin Dashboard</h2>
+                <p class="mb-0 text-white-50">Monitor customer activity, manage orders, and oversee your jewellery store from one premium control panel.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="stat-pill">Total Requests: {{ total_requests }}</span>
+                <span class="stat-pill">Pending: {{ pending_requests }}</span>
+                <span class="stat-pill">Pickup Scheduled: {{ scheduled_requests }}</span>
+                <span class="stat-pill">Completed: {{ completed_requests }}</span>
+                <span class="stat-pill">Rejected: {{ rejected_requests }}</span>
+                <span class="stat-pill">Bookings: {{ pending_bookings }}</span>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a href="/admin/analytics" class="btn btn-light">View Analytics</a>
+            <a href="/admin/custom_design_requests" class="btn btn-light" style="background-color: #c5a059; color: white;">Custom Design Requests</a>
+            <a href="/logout" class="btn btn-outline-light">Logout</a>
+        </div>
+    </div>
+
+    <div class="card p-4 mb-4 booking-card">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+            <div>
+                <h5 class="section-title mb-1">Store Visit Appointments</h5>
+                <p class="text-muted mb-0">Every booking request from the homepage appears here for quick admin review.</p>
+            </div>
+            <span class="booking-chip">{{ appointment_bookings|length }} Total</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Contact</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in appointment_bookings %}
+                    <tr>
+                        <td><strong>{{ booking.customer_name or '-' }}</strong></td>
+                        <td>{{ booking.email or '-' }}<br><small class="text-muted">{{ booking.phone or '-' }}</small></td>
+                        <td>{{ booking.preferred_date.strftime('%d-%b-%Y') if booking.preferred_date else '-' }}</td>
+                        <td>{{ booking.preferred_time or '-' }}</td>
+                        <td>{{ booking.notes or 'No extra notes' }}</td>
+                        <td>
+                            {% if booking.status == 'Confirmed' %}
+                            <span class="booking-chip confirmed">Confirmed</span>
+                            {% elif booking.status == 'Cancelled' %}
+                            <span class="booking-chip cancelled">Cancelled</span>
+                            {% else %}
+                            <span class="booking-chip pending">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No appointments booked yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-8">
+            <div class="card p-4">
+                <h5 class="mb-3">Return / Cancel Requests</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>Order</th><th>Customer</th><th>Request</th><th>Action</th><th>Status</th><th>Update</th></tr></thead>
+                        <tbody>
+                            {% for req in return_requests %}
+                            <tr>
+                                <td><strong>{{ req.order_number or req.order_id }}</strong></td>
+                                <td>{{ req.shipping_name or '-' }}<br><small class="text-muted">{{ req.email or '-' }}</small></td>
+                                <td>{{ req.request_type|title }}<br><small>{{ req.request_option|title }}</small></td>
+                                <td><span class="badge-soft bg-secondary text-white">{{ req.pickup_status|replace('_', ' ')|title }}</span></td>
+                                <td><div class="text-truncate" style="max-width:240px;">{{ req.admin_note or 'Awaiting update' }}</div></td>
+                                <td>
+                                    <form action="/admin/update_return_request/{{ req.id }}" method="POST" class="d-flex gap-2 flex-wrap">
+                                        <select class="form-select form-select-sm" name="pickup_status">
+                                            <option value="requested" {% if req.pickup_status == 'requested' %}selected{% endif %}>Requested</option>
+                                            <option value="pickup_scheduled" {% if req.pickup_status == 'pickup_scheduled' %}selected{% endif %}>Pickup Scheduled</option>
+                                            <option value="picked_up" {% if req.pickup_status == 'picked_up' %}selected{% endif %}>Picked Up</option>
+                                            <option value="in_transit" {% if req.pickup_status == 'in_transit' %}selected{% endif %}>In Transit</option>
+                                            <option value="completed" {% if req.pickup_status == 'completed' %}selected{% endif %}>Completed</option>
+                                            <option value="rejected" {% if req.pickup_status == 'rejected' %}selected{% endif %}>Rejected</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" name="admin_note" placeholder="Note" value="{{ req.admin_note or '' }}">
+                                        <button class="btn btn-sm btn-dark">Save</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5 class="section-title mb-3">Quick Actions</h5>
+                <p class="text-muted">Use this section to quickly review current return request status breakdown and take action.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">Pending Requests<span class="badge bg-warning text-dark">{{ pending_requests }}</span></li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">Scheduled Pickups<span class="badge bg-primary text-white">{{ scheduled_requests }}</span></li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">Completed Returns<span class="badge bg-success text-white">{{ completed_requests }}</span></li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">Rejected Requests<span class="badge bg-danger text-white">{{ rejected_requests }}</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <h5 class="section-title mb-3">Customer Activity</h5>
+        <p class="text-muted mb-3">Track who logged into the website, their contact details, recent login date, device, and IP address from one place.</p>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Last Login</th>
+                        <th>Device</th>
+                        <th>IP</th>
+                        <th>Password</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td><strong>{{ user.full_name or '-' }}</strong><br><small class="text-muted">Logins: {{ user.login_count or 0 }}</small></td>
+                        <td>{{ user.email or '-' }}</td>
+                        <td>{{ user.mobile or '-' }}</td>
+                        <td>{{ user.last_login_at or user.last_seen or user.created_at or '-' }}</td>
+                        <td>{{ user.last_login_device or 'Unknown Device' }}</td>
+                        <td>{{ user.last_login_ip or 'Unknown' }}</td>
+                        <td>{{ mask_secret(user.password) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7" class="text-center text-muted">No customer activity recorded yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <h5 class="section-title mb-3">Products</h5>
+        <form action="/admin/add_product" method="POST" enctype="multipart/form-data" class="row g-3">
+            <div class="col-md-4"><input class="form-control" name="product_name" placeholder="Product Name" required></div>
+            <div class="col-md-2"><input class="form-control" name="price" placeholder="Price" required></div>
+            <div class="col-md-2"><input class="form-control" name="category" placeholder="Category"></div>
+            <div class="col-md-2"><input class="form-control" name="weight" placeholder="Weight"></div>
+            <div class="col-md-2"><input class="form-control" name="purity" placeholder="Purity"></div>
+            <div class="col-md-3"><input class="form-control" name="metal_type" placeholder="Metal Type"></div>
+            <div class="col-md-3"><input class="form-control" name="gemstone" placeholder="Gemstone"></div>
+            <div class="col-md-3"><input class="form-control" name="occasion" placeholder="Occasion"></div>
+            <div class="col-md-3"><input class="form-control" name="gender" placeholder="Gender"></div>
+            <div class="col-md-3"><input class="form-control" name="rating" placeholder="Rating" value="4.5"></div>
+            <div class="col-md-3"><input class="form-control" name="stock" placeholder="Stock" value="10"></div>
+            <div class="col-md-6"><input class="form-control" type="file" name="image_file" accept="image/*"></div>
+            <div class="col-md-12"><textarea class="form-control" name="description" placeholder="Full Description"></textarea></div>
+            <div class="col-md-12"><button class="btn btn-dark w-100">Save Product</button></div>
+        </form>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="mb-0">Return / Cancel Requests</h5>
+                <p class="text-muted mb-0">Approve and update pickup states directly from one professional request console.</p>
+            </div>
+            <span class="badge bg-dark py-2 px-3">{{ return_requests|length }} requests</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Order</th><th>Customer</th><th>Request</th><th>Status</th><th>Latest Note</th><th>Update</th></tr></thead>
+                <tbody>
+                    {% for req in return_requests %}
+                    <tr>
+                        <td><strong>{{ req.order_number or req.order_id }}</strong></td>
+                        <td>{{ req.shipping_name or '-' }}<br><small class="text-muted">{{ req.email or '-' }}</small></td>
+                        <td>{{ req.request_type|title }} / {{ req.request_option|title }}</td>
+                        <td>
+                            {% set st = req.pickup_status or 'requested' %}
+                            {% if st == 'completed' %}
+                            <span class="badge-soft bg-success text-white">Completed</span>
+                            {% elif st == 'rejected' %}
+                            <span class="badge-soft bg-danger text-white">Rejected</span>
+                            {% elif st in ['pickup_scheduled', 'picked_up', 'in_transit'] %}
+                            <span class="badge-soft bg-primary text-white">{{ st|replace('_', ' ')|title }}</span>
+                            {% else %}
+                            <span class="badge-soft bg-warning text-dark">{{ st|replace('_', ' ')|title }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ req.admin_note or 'Awaiting admin approval' }}</td>
+                        <td>
+                            <form action="/admin/update_return_request/{{ req.id }}" method="POST" class="d-flex gap-2 flex-wrap">
+                                <select class="form-select form-select-sm" name="pickup_status">
+                                    <option value="requested" {% if req.pickup_status == 'requested' %}selected{% endif %}>Requested</option>
+                                    <option value="pickup_scheduled" {% if req.pickup_status == 'pickup_scheduled' %}selected{% endif %}>Pickup Scheduled</option>
+                                    <option value="picked_up" {% if req.pickup_status == 'picked_up' %}selected{% endif %}>Picked Up</option>
+                                    <option value="in_transit" {% if req.pickup_status == 'in_transit' %}selected{% endif %}>In Transit</option>
+                                    <option value="completed" {% if req.pickup_status == 'completed' %}selected{% endif %}>Completed</option>
+                                    <option value="rejected" {% if req.pickup_status == 'rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <input type="text" class="form-control form-control-sm" name="admin_note" placeholder="Note" value="{{ req.admin_note or '' }}">
+                                <button class="btn btn-sm btn-dark">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No return requests yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <h5 class="section-title mb-3">Order History</h5>
+        <p class="text-muted mb-3">Every order with customer, delivery, and refund details appears here for quick review.</p>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Delivery Address</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td><strong>{{ order.order_number or order.order_id }}</strong><br><small class="text-muted">{{ order.created_at.strftime('%d-%b-%Y') if order.created_at else '-' }}</small></td>
+                        <td>{{ order.shipping_name or '-' }}<br><small class="text-muted">{{ order.email or '-' }} / {{ order.phone or '-' }}</small></td>
+                        <td>{{ order.items_summary or 'No items' }}</td>
+                        <td>{{ order.address or '-' }}<br><small class="text-muted">{{ order.city or '-' }} - {{ order.pincode or '-' }}</small></td>
+                        <td>{{ order.payment_method or '-' }}<br><small class="text-muted">₹{{ order.total_amount }}</small></td>
+                        <td><span class="badge-soft bg-primary text-white">{{ order.status or '-' }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No orders yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="mb-0">Reserved Product Requests</h5>
+                <p class="text-muted mb-0">Monitor reserved items, customer details, and the 7-day showroom hold.</p>
+            </div>
+            <span class="badge bg-dark py-2 px-3">{{ active_reservations_count }} active</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Customer</th>
+                        <th>Qty</th>
+                        <th>Reserved At</th>
+                        <th>Expires At</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reservations %}
+                    <tr>
+                        <td><strong>{{ r.product_name or 'Product #' ~ r.product_id }}</strong><br><small class="text-muted">ID: {{ r.product_id }}</small></td>
+                        <td>{{ r.customer_name or '-' }}<br><small class="text-muted">{{ r.customer_email or '-' }} / {{ r.customer_phone or '-' }}</small></td>
+                        <td>{{ r.quantity }}</td>
+                        <td>{{ r.reserved_at.strftime('%d-%b-%Y %I:%M %p') if r.reserved_at else '-' }}</td>
+                        <td>{{ r.expires_at.strftime('%d-%b-%Y %I:%M %p') if r.expires_at else '-' }}</td>
+                        <td><span class="badge-soft bg-warning text-dark">{{ r.status|title }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No reserved products yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <h5 class="section-title mb-3">Products</h5>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Actions</th></tr></thead>
+                <tbody>
+                    {% for p in products %}
+                    <tr>
+                        <td style="width: 90px;">
+                            <img src="{{ product_image_url(p.image) }}" alt="{{ p.product_name }}" class="img-fluid rounded" style="width:72px;height:72px;object-fit:cover;border:1px solid #e8d7b0;">
+                        </td>
+                        <td>
+                            <strong>{{ p.product_name }}</strong>
+                            {% if p.image %}
+                            <div class="small text-muted mt-1">{{ p.image }}</div>
+                            {% else %}
+                            <div class="small text-muted mt-1">No image assigned</div>
+                            {% endif %}
+                        </td>
+                        <td>₹{{ p.price }}</td>
+                        <td>{{ p.category or '-' }}</td>
+                        <td>
+                            <a href="/admin/edit_product/{{ p.product_id }}" class="btn btn-sm btn-outline-dark">Edit</a>
+                            <a href="/admin/delete_product/{{ p.product_id }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this product?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

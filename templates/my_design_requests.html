@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Luxury Typography & Icons Setup -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+    :root {
+        --bg-master: #FAF8F5;
+        --panel-bg: #FFFFFF;
+        --gold-primary: #B89028;
+        --gold-dark: #8A6816;
+        --gold-light: #F7F4EB;
+        --gold-gradient: linear-gradient(135deg, #DFBA5B 0%, #B89028 50%, #916F1F 100%);
+        --border-subtle: #EBEAE4;
+        --text-main: #1A1A18;
+        --text-sub: #3A3834;
+        --text-muted: #8E8B82;
+    }
+
+    body {
+        background: var(--bg-master);
+        color: var(--text-main);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6, .serif-font {
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: -0.01em;
+        color: var(--text-main);
+    }
+
+    /* Premium Hero Panel */
+    .hero-shell {
+        background: linear-gradient(135deg, #24221F 0%, #1A1917 100%);
+        border: 1px solid #3A3834;
+        border-radius: 20px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-shell h2 {
+        color: #FFFFFF !important;
+        font-size: 2.4rem;
+    }
+
+    .hero-shell p {
+        color: #D5D1C9 !important;
+        font-size: 0.95rem;
+    }
+
+    .journey-tag {
+        background: rgba(223, 186, 91, 0.15);
+        color: #DFBA5B !important;
+        border: 1px solid rgba(223, 186, 91, 0.3);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    /* Luxury Interactive Buttons */
+    .btn-gold {
+        background: var(--gold-gradient);
+        color: #FFFFFF !important;
+        font-weight: 600;
+        border: none;
+        border-radius: 30px;
+        padding: 12px 28px;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+        box-shadow: 0 4px 15px rgba(184, 144, 40, 0.3);
+        transform: translateY(-1px);
+    }
+
+    .btn-outline-premium {
+        background: #FFFFFF;
+        border: 1px solid #C1BEB5;
+        color: var(--text-sub);
+        border-radius: 30px;
+        padding: 10px 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        transition: all 0.25s ease;
+    }
+
+    .btn-outline-premium:hover {
+        border-color: var(--gold-primary);
+        color: var(--gold-dark);
+        background: var(--gold-light);
+    }
+
+    /* Grid Request Luxury Cards */
+    .request-card {
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: 16px;
+        background: var(--panel-bg);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02) !important;
+    }
+
+    .request-card:hover {
+        border-color: #DFBA5B !important;
+        box-shadow: 0 12px 24px rgba(184, 144, 40, 0.08) !important;
+        transform: translateY(-2px);
+    }
+
+    /* Standard Status System Badges */
+    .status-badge-premium {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 30px;
+    }
+    
+    .status-pending { background-color: #FFF9E6; color: #B27B00; border: 1px solid rgba(178, 123, 0, 0.15); }
+    .status-quote { background-color: #EBF8FF; color: #2B6CB0; border: 1px solid rgba(43, 108, 176, 0.15); }
+    .status-accepted { background-color: #E6FFFA; color: #234E52; border: 1px solid rgba(35, 78, 82, 0.15); }
+    .status-rejected { background-color: #FFF5F5; color: #9B2C2C; border: 1px solid rgba(155, 44, 44, 0.15); }
+
+    .meta-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+    }
+
+    .meta-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-main);
+        letter-spacing: -0.02em;
+    }
+
+    .quote-highlight {
+        color: var(--gold-dark);
+        font-weight: 700;
+    }
+
+    /* Premium Framed Thumbnails */
+    .thumb-frame {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        padding: 2px;
+        background: #ffffff;
+        transition: all 0.2s ease;
+    }
+
+    .thumb-frame:hover {
+        border-color: var(--gold-primary);
+        transform: scale(1.05);
+    }
+
+    .info-strip-box {
+        background-color: var(--gold-light);
+        border: 1px solid rgba(184, 144, 40, 0.12);
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    /* Layout Responsive Adaptability Rules */
+    @media (max-width: 991px) {
+        .hero-shell { padding: 30px; }
+        .hero-shell h2 { font-size: 1.9rem; }
+    }
+
+    @media (max-width: 768px) {
+        .hero-shell { text-align: center; }
+        .hero-shell .btn-gold { width: 100%; margin-top: 15px; }
+    }
+</style>
+
+<div class="container py-4 py-md-5">
+    
+    <!-- Top Header Panel Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="hero-shell shadow-sm">
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between position-relative z-1 gap-3">
+                    <div>
+                        <span class="badge rounded-pill journey-tag px-3 py-1.5 mb-2.5">
+                            <i class="bi bi-stars me-1"></i> Your design journey
+                        </span>
+                        <h2 class="fw-bold mb-1">My Design Requests</h2>
+                        <p class="mb-0">Track every custom request and stay updated with the latest design quotes.</p>
+                    </div>
+                    <div>
+                        <a href="/custom_design_request" class="btn btn-gold text-nowrap">
+                            <i class="bi bi-plus-circle me-2"></i> Submit New Design
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Request Iteration Grid (Strictly 3 Columns on Big Screens) -->
+    {% if requests %}
+    <div class="row g-4 justify-content-start">
+        {% for req in requests %}
+        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+            <div class="card h-100 request-card border-0">
+                <div class="card-body p-4 d-flex flex-column">
+                    
+                    <!-- Header Title & Status Badging -->
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <span class="meta-label d-block">Design Request</span>
+                            <h5 class="fw-bold mb-0 text-dark fs-3" style="line-height: 1.2;">{{ req.jewelry_type or 'Custom Jewellery' }}</h5>
+                        </div>
+                        
+                        <span class="status-badge-premium text-nowrap
+                            {% if req.status == 'Pending' %}status-pending
+                            {% elif req.status == 'Quote Sent' %}status-quote
+                            {% elif req.status == 'Accepted' %}status-accepted
+                            {% elif req.status == 'Rejected' %}status-rejected
+                            {% else %}status-pending
+                            {% endif %}">
+                            {{ req.status or 'Pending' }}
+                        </span>
+                    </div>
+
+                    <!-- Submission Timestamp Tag -->
+                    <div class="text-muted small mb-4 d-flex align-items-center" style="font-size: 0.8rem; font-weight: 500;">
+                        <i class="bi bi-calendar3 me-2 text-secondary"></i>
+                        {{ req.created_at.strftime('%d %B %Y') if req.created_at else 'N/A' }}
+                    </div>
+
+                    <!-- Est. Budget Presentation Block -->
+                    <div class="mb-4 p-3 rounded-3" style="background-color: #FAF9F6; border: 1px solid #F0EFEA;">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-6">
+                                <div class="meta-label">Est. Budget</div>
+                                <div class="meta-value text-dark">₹{{ "{:,}".format(req.budget|int) if req.budget else '0' }}</div>
+                            </div>
+                            {% if req.admin_quote %}
+                            <div class="col-6 border-start ps-3">
+                                <div class="meta-label">Official Quote</div>
+                                <div class="meta-value quote-highlight">₹{{ "{:,}".format(req.admin_quote|int) }}</div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Vision Segment Meta Description -->
+                    <div class="mb-4">
+                        <div class="meta-label">Design Description</div>
+                        <p class="text-secondary small mb-0" style="line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 48px;">
+                            {{ req.description or 'No design notes detailed yet.' }}
+                        </p>
+                    </div>
+
+                    <!-- Uploaded Assets Section -->
+                    {% set sketch_image = req.sketch_image or req.sketch_path or '' %}
+                    {% set reference_image = req.reference_image or req.reference_image_path or '' %}
+                    {% if sketch_image or reference_image %}
+                    <div class="mb-4 mt-auto">
+                        <div class="meta-label mb-2">Uploaded Assets</div>
+                        <div class="d-flex gap-2.5">
+                            {% if sketch_image %}
+                            <img src="/static/uploads/{{ sketch_image }}" class="thumb-frame shadow-xs" alt="Blueprint Concept Sheet">
+                            {% endif %}
+                            {% if reference_image %}
+                            <img src="/static/uploads/{{ reference_image }}" class="thumb-frame shadow-xs" alt="Reference Visual Link">
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Expand Deep View CTA Trigger -->
+                    <div class="mt-auto pt-2">
+                        <button class="btn btn-outline-premium w-100 text-center shadow-none" data-bs-toggle="modal" data-bs-target="#detailModal{{ req.id }}">
+                            View Full Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Luxury Technical Specs Detail Modal Component -->
+            <div class="modal fade" id="detailModal{{ req.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content border-0 rounded-4" style="background: #FFFFFF; overflow:hidden;">
+                        <div class="modal-header border-0 px-4 pt-4 pb-0">
+                            <div>
+                                <span class="meta-label">Technical Sheet Verification</span>
+                                <h5 class="modal-title fw-bold fs-2 text-dark">Design Request Blueprint #{{ req.id }}</h5>
+                            </div>
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body px-4 py-4">
+                            
+                            <div class="info-strip-box mb-4">
+                                <div class="row g-3">
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="meta-label">Jewellery Segment</div>
+                                        <div class="meta-value fs-5 text-dark fw-bold">{{ req.jewelry_type or 'Custom jewellery' }}</div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="meta-label">Allocated Budget</div>
+                                        <div class="meta-value fs-5 text-dark fw-bold">₹{{ "{:,}".format(req.budget|int) if req.budget else '0' }}</div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="meta-label">Pipeline Status</div>
+                                        <div class="meta-value fs-5 text-dark fw-bold">{{ req.status }}</div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="meta-label">Timestamp Log</div>
+                                        <div class="meta-value fs-6 text-secondary" style="font-size:0.9rem !important;">{{ req.created_at.strftime('%d %b %Y') if req.created_at else 'N/A' }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h6 class="fw-bold mb-2 text-dark fs-5">Detailed Vision & Notes</h6>
+                                <div class="p-3 rounded-3" style="background-color: #FAF9F6; border: 1px solid var(--border-subtle); color: var(--text-sub); font-size: 0.92rem; line-height: 1.6;">
+                                    {{ req.description or 'No description provided yet.' }}
+                                </div>
+                            </div>
+
+                            {% if sketch_image or reference_image %}
+                            <div class="row g-4 mb-4">
+                                {% if sketch_image %}
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold mb-2 text-dark fs-6">Primary Concept Sketch</h6>
+                                    <div class="p-2 border rounded-3 text-center bg-light">
+                                        <img src="/static/uploads/{{ sketch_image }}" class="img-fluid rounded" style="max-height: 250px; object-fit: contain;">
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if reference_image %}
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold mb-2 text-dark fs-6">Inspiration Reference</h6>
+                                    <div class="p-2 border rounded-3 text-center bg-light">
+                                        <img src="/static/uploads/{{ reference_image }}" class="img-fluid rounded" style="max-height: 250px; object-fit: contain;">
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+
+                            {% if req.status != 'Pending' %}
+                            <div class="p-3 rounded-3" style="background: linear-gradient(135deg, #FFFDF9 0%, #F5EFE4 100%); border: 1px solid rgba(184, 144, 40, 0.25);">
+                                <h6 class="fw-bold mb-2 text-dark fs-5"><i class="bi bi-patch-check-fill text-warning me-2"></i>Atelier House Response</h6>
+                                {% if req.admin_quote %}
+                                <div class="mb-2">
+                                    <div class="meta-label">Validated Quote Valuation</div>
+                                    <div class="quote-highlight fs-4">₹{{ "{:,}".format(req.admin_quote|int) }}</div>
+                                </div>
+                                {% endif %}
+                                {% if req.admin_notes %}
+                                <div>
+                                    <div class="meta-label">Artisan Craftsman Remarks</div>
+                                    <p class="mb-0 text-dark small" style="line-height: 1.5;">{{ req.admin_notes }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="modal-footer border-0 px-4 pb-4 pt-0">
+                            <button type="button" class="btn btn-outline-premium py-2" data-bs-dismiss="modal">Close Blueprint</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Empty Fallback Layout State Grid -->
+    {% else %}
+    <div class="text-center py-5 px-4 shadow-sm request-card" style="max-width: 500px; margin: 60px auto; border-radius: 16px;">
+        <div class="mb-3">
+            <i class="bi bi-journal-text text-muted" style="font-size: 3rem;"></i>
+        </div>
+        <h4 class="fw-bold text-dark mb-1">No Design Requests Yet</h4>
+        <p class="text-muted small mx-auto mb-4" style="max-width: 320px;">You haven't submitted any custom blueprints. Create your first tailored masterpiece now.</p>
+        <a href="/custom_design_request" class="btn btn-gold px-4">Create First Design</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

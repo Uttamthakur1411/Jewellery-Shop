@@ -1,0 +1,15 @@
+/*============================================
+ROYAL JEWELLERY WEBSITE
+REGISTER PAGE
+==============================================*/
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#111,#2a241c);color:#fff;}
+.left-side{background:url("../images/register-bg.jpg") center/cover no-repeat;position:relative;}
+.overlay{width:100%;height:100%;background:rgba(0,0,0,.65);display:flex;justify-content:center;align-items:center;flex-direction:column;padding:60px;color:white;}
+.overlay h1{font-family:'Playfair Display',serif;font-size:60px;color:#D4AF37;margin-bottom:20px;}
+.overlay p{font-size:20px;text-align:center;line-height:35px;}
+.register-box{width:min(520px,100%);background:rgba(255,255,255,.96);color:#222;padding:50px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.2);animation:fadeIn .6s ease;}
+.register-box h2{text-align:center;margin-bottom:35px;font-family:'Playfair Display',serif;color:#C9A227;}
+label{font-weight:600;margin-bottom:8px;}
+.form-control{height:55px;border-radius:10px;border:1px solid #ddd;padding-left:15px;transition:.4s;}
+.form-control:focus{border-color:#C9A227;box-shadow:0 0 12px rgba(201,162,39,.35);} .btn-register{height:55px;background:linear-gradient(135deg,#C9A227,#aa843d);color:white;border:none;font-size:18px;font-weight:600;border-radius:12px;transition:.4s;} .btn-register:hover{background:#111;color:#fff;transform:translateY(-3px);} .social-auth{display:grid;gap:10px;margin-top:12px;} .social-btn{display:block;width:100%;padding:12px 14px;border-radius:10px;text-align:center;font-weight:600;color:#fff;text-decoration:none;transition:.3s;} .social-btn:hover{transform:translateY(-2px);color:#fff;} .google-btn{background:#db4437;} .github-btn{background:#24292e;} a{text-decoration:none;color:#C9A227;font-weight:600;} a:hover{color:#111;} .alert{padding:12px;margin-bottom:16px;border-radius:10px;font-weight:600;} .alert-success{background:#eaf7ed;color:#1f6b37;} .alert-danger{background:#fdecec;color:#9b1c1c;} @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);} }

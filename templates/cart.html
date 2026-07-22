@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Ravi Jewellery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-primary: #c5a059;
+            --gold-dark: #ab7d2d;
+            --gold-gradient: linear-gradient(135deg, #c5a059, #ab7d2d);
+            --luxury-black: #111111;
+            --bg-soft: #faf6f0;
+            --text-dark: #2c2c2c;
+            --border-color: #efe0c7;
+        }
+
+        body {
+            background-color: var(--bg-soft);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold {
+            color: var(--gold-dark) !important;
+        }
+
+        /* Page Load Entrance Animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Cart Item Card Styling */
+        .cart-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.02);
+            border: 1px solid #eee8dd;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .cart-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(171, 125, 45, 0.06);
+            border-color: #dfd5c2;
+        }
+
+        .product-img {
+            border-radius: 12px;
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border: 1px solid #f3ede2;
+        }
+
+        .price {
+            color: var(--gold-dark);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Premium Quantity Controls */
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            background: #fdfbf7;
+            border: 1px solid #dcd1bd;
+            border-radius: 12px;
+            padding: 4px 8px;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            color: #555;
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+        }
+
+        .qty-btn:hover {
+            color: var(--gold-dark);
+            background-color: #f7f2e8;
+        }
+
+        .qty-number {
+            font-weight: 600;
+            min-width: 32px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        /* Order Summary Card */
+        .summary-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.02);
+            border: 1px solid #eee8dd;
+            position: sticky;
+            top: 40px;
+        }
+
+        .coupon-input {
+            border-radius: 10px 0 0 10px !important;
+            border: 1px solid #dcd1bd;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+        
+        .coupon-input:focus {
+            border-color: var(--gold-primary);
+            box-shadow: none;
+        }
+
+        .btn-coupon-apply {
+            border-radius: 0 10px 10px 0 !important;
+            background: var(--text-dark);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-coupon-apply:hover {
+            background: var(--luxury-black);
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #fff !important;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            border-radius: 12px !important;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 6px 20px rgba(171, 125, 45, 0.25);
+            opacity: 0.95;
+        }
+
+        .product-badge {
+            background-color: #fcf8f2 !important;
+            color: var(--gold-dark) !important;
+            border: 1px solid #f0e6d5;
+            font-weight: 500;
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* Responsive Viewport Optimizations */
+        @media (max-width: 991.98px) {
+            .summary-card { position: static; margin-top: 20px; }
+        }
+
+        @media (max-width: 767.98px) {
+            .cart-card { padding: 16px; }
+            .product-img { width: 85px; height: 85px; }
+            .price { font-size: 1.1rem; }
+            .qty-box { padding: 2px 6px; }
+            .btn-gold { padding: 14px !important; }
+        }
+
+        @media (max-width: 575.98px) {
+            .product-img { width: 75px; height: 75px; }
+            .qty-box { transform: scale(0.9); transform-origin: left center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-4 py-md-5">
+    <h2 class="mb-4 mb-md-5 font-serif fw-semibold text-center">
+        Shopping Cart
+    </h2>
+
+    {% if items %}
+    <div class="row g-4">
+        
+        <!-- Cart Items List Segment -->
+        <div class="col-lg-8">
+            {% for item in items %}
+            <div class="cart-card" id="product-row-{{ item.product_id }}">
+                <div class="row align-items-center g-3">
+                    
+                    <!-- Image Wrapper -->
+                    <div class="col-md-2 col-3 text-start">
+                        <img src="{{ product_image_url(item.image) }}" class="product-img" alt="Product">
+                    </div>
+
+                    <!-- Meta details segment -->
+                    <div class="col-md-4 col-9">
+                        <span class="product-badge text-uppercase mb-1">Premium Design</span>
+                        <h5 class="font-serif fw-semibold mb-0 text-truncate" style="max-width: 95%; font-size: 1.05rem;">{{ item.product_name }}</h5>
+                    </div>
+
+                    <!-- Pricing configuration block -->
+                    <div class="col-md-2 col-4 text-md-center">
+                        <span class="text-muted d-block d-md-none small mb-1">Price</span>
+                        <p class="price mb-0">
+                            ₹<span id="price-{{ item.product_id }}">{{ item.price }}</span>
+                        </p>
+                    </div>
+
+                    <!-- Counter Controls Structure -->
+                    <div class="col-md-2 col-5 text-md-center">
+                        <span class="text-muted d-block small mb-1 d-md-none">Quantity</span>
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn" onclick="updateQty('{{ item.product_id }}', 'minus')">
+                                <i class="bi bi-dash-lg"></i>
+                            </button>
+                            <span class="qty-number" id="qty-{{ item.product_id }}">{{ item.quantity }}</span>
+                            <button type="button" class="qty-btn" onclick="updateQty('{{ item.product_id }}', 'plus')">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Deletion action block -->
+                    <div class="col-md-2 col-3 text-end text-md-center">
+                        <a href="/remove_cart/{{ item.cart_id }}" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                            <i class="bi bi-trash3-fill"></i> <span class="d-none d-md-inline">Remove</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Checkout Billing Context Box -->
+        <div class="col-lg-4">
+            <div class="summary-card">
+                <h4 class="font-serif fw-semibold mb-4 border-bottom pb-3">Order Summary</h4>
+                
+                <div class="d-flex justify-content-between mb-3 fs-6">
+                    <span class="text-muted">Subtotal</span>
+                    <span class="fw-medium text-dark" id="summary-subtotal">₹ {{ subtotal }}</span>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3 fs-6">
+                    <span class="text-muted">GST (3%)</span>
+                    <span class="fw-medium text-dark" id="summary-gst">₹ {{ gst }}</span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3 fs-6">
+                    <span class="text-muted">Coupon Discount</span>
+                    <span class="text-success fw-medium" id="summary-discount">{% if discount > 0 %}-₹ {{ discount }}{% else %}₹ 0{% endif %}</span>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3 fs-6">
+                    <span class="text-muted">Shipping</span>
+                    <span class="text-success fw-medium">FREE</span>
+                </div>
+
+                <form action="/apply_coupon" method="POST" class="mt-4 mb-3">
+                    <label class="form-label small text-muted fw-medium">Apply Promocode</label>
+                    <div class="input-group shadow-sm rounded-3 overflow-hidden">
+                        <input type="text" class="form-control coupon-input" name="coupon_code" value="{{ coupon_code }}" placeholder="ROYAL10 or GOLD15">
+                        <button class="btn btn-coupon-apply" type="submit">Apply</button>
+                    </div>
+                </form>
+                
+                <hr class="border-secondary opacity-10 my-4">
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="fw-semibold fs-5 font-serif">Grand Total</span>
+                    <span class="fw-bold fs-4 text-gold" id="summary-total">₹ {{ grand_total }}</span>
+                </div>
+                
+                <a href="/checkout" class="btn btn-gold btn-lg w-100 py-3 text-center fs-6">
+                    Proceed To Checkout <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    {% else %}
+    <!-- Empty State Context -->
+    <div class="text-center py-5">
+        <div class="mb-4">
+            <i class="bi bi-bag text-muted opacity-50" style="font-size: 4rem;"></i>
+        </div>
+        <h3 class="font-serif fw-semibold">Your Cart is Empty</h3>
+        <p class="text-muted small">Explore our exclusive collections to add luxury to your lifestyle.</p>
+        <a href="/" class="btn btn-gold px-4 py-2 mt-2">Continue Shopping</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function updateQty(productId, action) {
+    fetch('/update_cart_quantity', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ product_id: productId, action: action })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            if (data.new_quantity === 0) {
+                const itemRow = document.getElementById(`product-row-${productId}`);
+                if (itemRow) {
+                    itemRow.remove();
+                }
+                if (data.subtotal === 0) {
+                    window.location.reload();
+                }
+            } else {
+                document.getElementById(`qty-${productId}`).innerText = data.new_quantity;
+            }
+            
+            document.getElementById('summary-subtotal').innerText = '₹ ' + data.subtotal;
+            document.getElementById('summary-gst').innerText = '₹ ' + data.gst;
+            document.getElementById('summary-total').innerText = '₹ ' + data.grand_total;
+            const discountEl = document.getElementById('summary-discount');
+            if (discountEl) {
+                discountEl.innerText = data.discount > 0 ? '-₹ ' + data.discount : '₹ 0';
+            }
+        } else {
+            console.error("Failed to update cart: " + data.message);
+        }
+    })
+    .catch(error => console.error('Error updating quantity:', error));
+}
+</script>
+
+</body>
+</html>

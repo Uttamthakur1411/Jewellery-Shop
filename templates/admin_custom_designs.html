@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 rounded-4 shadow-sm" style="background: linear-gradient(135deg, #fffaf1 0%, #f7ebd8 100%);">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="fw-bold mb-2" style="color: #aa843d;">Custom Design Requests</h2>
+                    <p class="text-muted mb-0">Review requests, send quotes, and manage custom jewellery conversations with elegance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if requests %}
+    <div class="card border-0 rounded-4 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background-color: #f8f3e8;">
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Budget</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>#{{ req.id }}</td>
+                            <td>
+                                <strong>{{ req.full_name or req.customer_name or 'N/A' }}</strong><br>
+                                <small class="text-muted">{{ req.email or req.customer_email or 'N/A' }}</small>
+                            </td>
+                            <td>{{ req.jewelry_type or 'Custom' }}</td>
+                            <td>Rs. {{ req.budget|int if req.budget else '0' }}</td>
+                            <td>
+                                {% if req.status == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif req.status == 'Quote Sent' %}
+                                    <span class="badge bg-info">Quote Sent</span>
+                                {% elif req.status == 'Accepted' %}
+                                    <span class="badge bg-success">Accepted</span>
+                                {% elif req.status == 'Rejected' %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ req.created_at.strftime('%d-%m-%Y') if req.created_at else 'N/A' }}</td>
+                            <td>
+                                <button class="btn btn-sm rounded-pill" style="background-color: #f7efe1; color: #8a5a00; font-weight: 600;" data-bs-toggle="modal" data-bs-target="#viewModal{{ req.id }}">
+                                    View Details
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {% for req in requests %}
+    <div class="modal fade" id="viewModal{{ req.id }}" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" style="color: #aa843d;">Design Request #{{ req.id }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-2">Customer Information</h6>
+                            <p class="mb-1"><strong>Name:</strong> {{ req.full_name or req.customer_name or 'N/A' }}</p>
+                            <p class="mb-0"><strong>Email:</strong> {{ req.email or req.customer_email or 'N/A' }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-2">Request Details</h6>
+                            <p class="mb-1"><strong>Jewellery Type:</strong> {{ req.jewelry_type or 'Custom' }}</p>
+                            <p class="mb-1"><strong>Budget:</strong> Rs. {{ req.budget|int if req.budget else '0' }}</p>
+                            <p class="mb-0"><strong>Status:</strong> {{ req.status }}</p>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Description</h6>
+                    <p class="bg-light p-3 rounded">{{ req.description or 'No description provided.' }}</p>
+
+                    <div class="row mt-4">
+                        {% set sketch_image = req.sketch_image or req.sketch_path or '' %}
+                        {% set reference_image = req.reference_image or req.reference_image_path or '' %}
+                        {% if sketch_image %}
+                        <div class="col-md-6 text-center">
+                            <h6 class="fw-bold mb-2">Sketch Image</h6>
+                            {% set sketch_url = get_custom_design_image_url(sketch_image) %}
+                            {% if sketch_url %}
+                            <img src="{{ sketch_url }}" class="img-fluid rounded" style="max-height: 300px;">
+                            {% else %}
+                            <div class="alert alert-light rounded-3">No image available for this upload yet.</div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        {% if reference_image %}
+                        <div class="col-md-6 text-center">
+                            <h6 class="fw-bold mb-2">Reference Image</h6>
+                            {% set reference_url = get_custom_design_image_url(reference_image) %}
+                            {% if reference_url %}
+                            <img src="{{ reference_url }}" class="img-fluid rounded" style="max-height: 300px;">
+                            {% else %}
+                            <div class="alert alert-light rounded-3">No image available for this upload yet.</div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if req.status == 'Quote Sent' or req.status == 'Accepted' %}
+                    <hr class="my-4">
+                    <div class="bg-light p-3 rounded">
+                        <h6 class="fw-bold">Quote Information</h6>
+                        <p class="mb-1"><strong>Quote Amount:</strong> Rs. {{ req.admin_quote|int if req.admin_quote else 'N/A' }}</p>
+                        <p class="mb-0"><strong>Notes:</strong> {{ req.admin_notes or 'No notes' }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="modal-footer border-0">
+                    {% if req.status == 'Pending' %}
+                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal{{ req.id }}">
+                        Reject Request
+                    </button>
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#quoteModal{{ req.id }}">
+                        Send Quote
+                    </button>
+                    {% endif %}
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if req.status == 'Pending' %}
+    <div class="modal fade" id="quoteModal{{ req.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 border-0">
+                <form method="POST" action="/admin/custom_design_request/{{ req.id }}/quote">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title fw-bold" style="color: #aa843d;">Send Quote</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="quote{{ req.id }}" class="form-label">Quote Amount (Rs.)</label>
+                            <input type="number" class="form-control" id="quote{{ req.id }}" name="quote" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="notes{{ req.id }}" class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes{{ req.id }}" name="notes" rows="4" placeholder="Add any notes about the quote..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Send Quote</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="rejectModal{{ req.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 border-0">
+                <form method="POST" action="/admin/custom_design_request/{{ req.id }}/reject">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title fw-bold" style="color: #aa843d;">Reject Request</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="reason{{ req.id }}" class="form-label">Reason</label>
+                            <textarea class="form-control" id="reason{{ req.id }}" name="reason" rows="4" required placeholder="Provide a reason for rejection..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger">Reject</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+    {% else %}
+    <div class="alert alert-info rounded-4 border-0 shadow-sm" role="alert">
+        <h5 class="fw-bold">No Design Requests Yet</h5>
+        <p class="mb-0">Customers haven't submitted any custom design requests yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

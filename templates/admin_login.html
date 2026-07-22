@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Ravi Jewellery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #FBF9F4;
+            --panel-bg: #FFFFFF;
+            --input-bg: #FCFCFA;
+            --gold-primary: #B89028;
+            --gold-gradient: linear-gradient(135deg, #DFBA5B 0%, #B89028 50%, #916F1F 100%);
+            --text-main: #1C1B18;
+            --text-sub: #4A4943;
+            --text-muted: #8E8D88;
+            --text-gold: #A37E2C;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: var(--bg-light);
+            background-image: 
+                radial-gradient(circle at 50% 15%, rgba(223, 186, 91, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(184, 144, 40, 0.04) 0%, transparent 40%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .login-shell {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Symmetric & Balanced Luxury Admin Card */
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(184, 144, 40, 0.22);
+            border-radius: 20px;
+            padding: 38px 36px 30px 36px;
+            position: relative;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 
+                0 10px 30px rgba(145, 111, 31, 0.02),
+                0 30px 60px rgba(145, 111, 31, 0.06),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .brand-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .brand-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 5px 14px;
+            background: #F7F5EE;
+            border: 1px solid rgba(184, 144, 40, 0.2);
+            color: var(--text-gold);
+            border-radius: 30px;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            font-size: 0.86rem;
+            color: var(--text-sub);
+            margin-bottom: 0;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+
+        .input-box {
+            margin-bottom: 18px;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input-box input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid #E2E2DC;
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 11px 14px;
+            font-size: 0.92rem;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .input-box input:focus {
+            background-color: #FFFFFF;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px rgba(184, 144, 40, 0.1);
+        }
+
+        /* Clean Browser Auto-fill fixes */
+        .input-box input:-webkit-autofill,
+        .input-box input:-webkit-autofill:hover, 
+        .input-box input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--text-main) !important;
+            -webkit-box-shadow: 0 0 0px 1000px #FFFFFF inset !important;
+            box-shadow: 0 0 0px 1000px #FFFFFF inset !important;
+            border: 1px solid var(--gold-primary);
+        }
+
+        .btn-gold {
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            padding: 13px 20px;
+            background: var(--gold-gradient);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-top: 8px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(184, 144, 40, 0.15);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(184, 144, 40, 0.25);
+        }
+
+        .btn-back-store {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .btn-back-store:hover {
+            color: var(--text-gold);
+            text-decoration: underline;
+        }
+
+        .alert {
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-shell">
+        <div class="login-card" data-tilt data-tilt-max="4" data-tilt-speed="800" data-tilt-glare data-tilt-max-glare="0.1">
+            <div class="brand-wrapper">
+                <div class="brand-badge">
+                    <i class="bi bi-shield-lock-fill"></i> Ravi Jewellery Admin
+                </div>
+                <h1>Admin Access</h1>
+                <p class="subtitle">Secure control panel for managing products, orders, and configuration updates.</p>
+            </div>
+
+            <!-- Flash Error System (Untouched Structure) -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} rounded-3">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/admin_login">
+                <div class="input-box">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="admin@example.com" required>
+                </div>
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter secure password" required>
+                </div>
+                
+                <button type="submit" class="btn-gold">Login to Dashboard</button>
+            </form>
+
+            <a href="/login" class="btn-back-store">
+                <i class="bi bi-arrow-left"></i> Return to Main Storefront
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+</body>
+</html>
