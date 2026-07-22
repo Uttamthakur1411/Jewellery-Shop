@@ -1038,7 +1038,15 @@ def request_password_change():
             cur = conn.cursor()
             
             # Query user
-            cur.execute('SELECT id, email FROM users WHERE LOWER(email)=%s', (email,))
+# Purani Line:
+# cur.execute('SELECT id, email FROM users WHERE LOWER(email)=%s', (email,))
+
+# Nayi Updated Line (Trimmed):
+cur.execute('SELECT id, email FROM users WHERE LOWER(TRIM(email)) = %s', (email.strip().lower(),))
+
+
+
+
             user = cur.fetchone()
 
             if not user:
