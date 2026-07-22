@@ -991,6 +991,7 @@ def ensure_appointment_bookings_table():
     conn.close()
     return True
 
+
 @app.route('/forgot_password', methods=['GET', 'POST'])
 @app.route('/request_password_change', methods=['GET', 'POST'])
 def request_password_change():
@@ -998,7 +999,6 @@ def request_password_change():
         email = request.form.get('email', '').strip().lower()
         new_password = request.form.get('new_password', '')
         confirm = request.form.get('confirm_password', '')
-
         if not email or not new_password or new_password != confirm:
             flash('Please provide matching password and confirmation.', 'danger')
             return redirect('/request_password_change')
@@ -1007,52 +1007,73 @@ def request_password_change():
         if conn is None:
             flash('Database connection failed.', 'danger')
             return redirect('/login')
-
-        try:
-            ensure_password_change_requests_table()
-            cur = conn.cursor()
-            
-            # Line 1045 Fix
-            cur.execute('SELECT id, email FROM users WHERE LOWER(TRIM(email)) = %s', (email.strip().lower(),))
-            user = cur.fetchone()
-
-            if not user:
-                flash('No account found for that email.', 'warning')
-                cur.close()
-                conn.close()
-                return redirect('/request_password_change')
-
-            if isinstance(user, dict):
-                u_id = user.get('id')
-                u_email = user.get('email')
-            else:
-                u_id = user[0]
-                u_email = user[1]
-
-            hashed = generate_password_hash(new_password)
-
-            cur.execute(
-                'INSERT INTO password_change_requests (user_id, email, new_password_hash, status) VALUES (%s, %s, %s, %s)',
-                (u_id, u_email, hashed, 'pending')
-            )
-            conn.commit()
-            cur.close()
-            conn.close()
-
-            flash('Password change request submitted. An admin will review it shortly.', 'success')
-            return redirect('/login')
-
-        except Exception as e:
-            if conn:
-                try:
-                    conn.close()
-                except Exception:
-                    pass
-            print("[RESET REQ ERROR]:", e)
-            flash(f'System Error: {str(e)}', 'danger')
+        cur = conn.cursor()
+        cur.execute('SELECT id, email FROM users WHERE LOWER(email)=%s', (email,))
+        user = cur.fetchone()
+        if not user:
+            flash('No account found for that email.', 'warning')
+            cur.close(); conn.close();
             return redirect('/request_password_change')
 
+        ensure_password_change_requests_table()
+        hashed = generate_password_hash(new_password)
+        cur.execute('INSERT INTO password_change_requests (user_id, email, new_password_hash, status) VALUES (%s,%s,%s,%s)',
+                    (user['id'], user['email'], hashed, 'pending'))
+        conn.commit()
+        cur.close()
+        conn.close()
+        flash('Password change request submitted. An admin will review it shortly.', 'success')
+        return redirect('/login')
+
     return render_template('request_password_change.html')
+
+
+@app.route('/admin/update_password_request/<int:req_id>', methods=['POST'])
+def admin_update_password_request(req_id):
+    if not is_admin_access():
+        return redirect('/admin_login')
+    action = request.form.get('action')
+    admin_note = request.form.get('admin_note')
+    ensure_password_change_requests_table()
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute('SELECT * FROM password_change_requests WHERE id=%s', (req_id,))
+    req = cur.fetchone()
+    if not req:
+        flash('Request not found', 'danger')
+        cur.close(); conn.close();
+        return redirect('/admin')
+
+    if action == 'approve':
+        # apply password change
+        try:
+            cur.execute('UPDATE users SET password=%s WHERE id=%s', (req['new_password_hash'], req['user_id']))
+            cur.execute('UPDATE password_change_requests SET status=%s, admin_note=%s WHERE id=%s', ('approved', admin_note, req_id))
+            conn.commit()
+            # notify user via email if available
+            try:
+                send_email_message(req['email'], 'Password Change Approved', 'Your password change request has been approved by admin. You can now login with your new password.')
+            except Exception as e:
+                print('[EMAIL ERROR]', e)
+            flash('Password change approved and user notified.', 'success')
+        except Exception as e:
+            conn.rollback()
+            flash('Could not apply password change: '+str(e), 'danger')
+    elif action == 'reject':
+        cur.execute('UPDATE password_change_requests SET status=%s, admin_note=%s WHERE id=%s', ('rejected', admin_note, req_id))
+        conn.commit()
+        try:
+            send_email_message(req['email'], 'Password Change Rejected', 'Your password change request was rejected by admin. Please contact support.')
+        except Exception as e:
+            print('[EMAIL ERROR]', e)
+        flash('Password change request rejected.', 'info')
+    else:
+        flash('Unknown action', 'warning')
+
+    cur.close()
+    conn.close()
+    return redirect('/admin')
+
 
 @app.route('/certificate/<int:product_id>.pdf')
 def certificate_pdf(product_id):
