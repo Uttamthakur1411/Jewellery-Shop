@@ -276,11 +276,24 @@
         </div>
     </div>
 </div>
-
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container">
-        <a class="navbar-brand fs-2" href="#">
-            <span class="text-gold">💎</span> RAVI JEWELLERY
+
+        <a class="navbar-brand d-flex align-items-center" href="/">
+
+            <img src="{{ url_for('static', filename='css/images/logo.png') }}"
+                 alt="Ravi Jewellery Logo"
+                 style="height:70px; width:70px; border-radius:50%; object-fit:cover;">
+
+            <div class="ms-3">
+                <h3 class="mb-0 fw-bold" style="color:#c5a059;">
+                    Ravi Jewellery
+                </h3>
+                <small class="text-muted">
+                    Premium Gold & Diamond
+                </small>
+            </div>
+
         </a>
         
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -345,7 +358,7 @@
 <div id="heroSlider" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-inner">
         <div class="carousel-item active">
-            <img src="{{ url_for('static', filename='css/images/banner1.png') }}" class="d-block w-100 hero-image" alt="Wedding">
+            <img src="{{ url_for('static', filename='css/images/banner11.png') }}" class="d-block w-100 hero-image" alt="Wedding">
             <div class="carousel-caption">
                 <h1>Wedding Collection</h1>
                 <p>Discover Premium Gold Jewellery</p>
@@ -671,26 +684,26 @@
         <div class="row g-4">
             <div class="col-md-4">
                 <h3 class="text-gold mb-3 fw-bold">ROYAL JEWELLERY</h3>
-                <p class="text-muted fs-6">Premium Gold & Diamond Jewellery handcrafted for your special moments.</p>
+                <p class="text-white-50 fs-6">Premium Gold & Diamond Jewellery handcrafted for your special moments.</p>
             </div>
             <div class="col-md-4">
                 <h5 class="text-uppercase tracking-wider mb-3 small fw-bold text-gold">Quick Links</h5>
-                <ul class="list-unstyled text-muted fs-6 lh-lg">
-                    <li><a href="#" class="text-reset text-decoration-none">Home</a></li>
-                    <li><a href="#" class="text-reset text-decoration-none">Products</a></li>
-                    <li><a href="#" class="text-reset text-decoration-none">Cart</a></li>
-                    <li><a href="#" class="text-reset text-decoration-none">Wishlist</a></li>
-                    <li><a href="/contact" class="text-reset text-decoration-none">Contact</a></li>
+                <ul class="list-unstyled text-white-50 fs-6 lh-lg">
+                    <li><a href="#" class="text-white-50 text-decoration-none">Home</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Products</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Cart</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Wishlist</a></li>
+                    <li><a href="/contact" class="text-white-50 text-decoration-none">Contact</a></li>
                 </ul>
             </div>
             <div class="col-md-4">
                 <h5 class="text-uppercase tracking-wider mb-3 small fw-bold text-gold">Contact Us</h5>
-                <p class="text-muted mb-2">📞 +91 9876543210</p>
-                <p class="text-muted">✉ support@royaljewellery.com</p>
+                <p class="text-white-50 mb-2">📞 +91 9876543210</p>
+                <p class="text-white-50">✉ support@royaljewellery.com</p>
             </div>
         </div>
         <hr class="border-secondary my-4">
-        <div class="text-center text-muted small">
+        <div class="text-center text-white-50 small">
             © 2026 Royal Jewellery. All Rights Reserved.
         </div>
     </div>

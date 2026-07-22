@@ -677,6 +677,62 @@ def ensure_return_requests_table():
     return True
 
 
+def ensure_reservations_table():
+    conn = get_connection()
+    if conn is None:
+        return False
+
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS reservations (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            product_id INT NOT NULL,
+            user_id INT NOT NULL,
+            quantity INT NOT NULL DEFAULT 1,
+            status VARCHAR(30) NOT NULL DEFAULT 'reserved',
+            reserved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            expires_at TIMESTAMP NOT NULL,
+            admin_note TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB
+    """)
+
+    cursor.execute("SHOW COLUMNS FROM reservations")
+    columns = {col["Field"] for col in cursor.fetchall()}
+
+    if "quantity" not in columns:
+        cursor.execute("ALTER TABLE reservations ADD COLUMN quantity INT NOT NULL DEFAULT 1")
+    if "status" not in columns:
+        cursor.execute("ALTER TABLE reservations ADD COLUMN status VARCHAR(30) NOT NULL DEFAULT 'reserved'")
+    if "reserved_at" not in columns:
+        cursor.execute("ALTER TABLE reservations ADD COLUMN reserved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    if "expires_at" not in columns:
+        cursor.execute("ALTER TABLE reservations ADD COLUMN expires_at TIMESTAMP NOT NULL")
+    if "admin_note" not in columns:
+        cursor.execute("ALTER TABLE reservations ADD COLUMN admin_note TEXT")
+    if "created_at" not in columns:
+        cursor.execute("ALTER TABLE reservations ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    if "updated_at" not in columns:
+        cursor.execute("ALTER TABLE reservations ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+    return True
+
+
+def cleanup_expired_reservations():
+    conn = get_connection()
+    if conn is None:
+        return
+    cursor = conn.cursor()
+    cursor.execute("UPDATE reservations SET status='expired' WHERE status='reserved' AND expires_at <= NOW()")
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+
 def ensure_gold_rates_table():
     conn = get_connection()
     if conn is None:
@@ -1184,14 +1240,22 @@ def enforce_session_timeout():
 # ==========================
 @app.route("/")
 def home():
-    ensure_products_columns()
-    ensure_appointment_bookings_table()
-    conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM products ORDER BY product_id DESC LIMIT 8")
-    products = cursor.fetchall()
-    cursor.close()
-    conn.close()
+    try:
+        ensure_products_columns()
+        ensure_appointment_bookings_table()
+        conn = get_connection()
+        if conn is None:
+            products = []
+        else:
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM products ORDER BY product_id DESC LIMIT 8")
+            products = cursor.fetchall()
+            cursor.close()
+            conn.close()
+    except Exception as exc:
+        print("Home route error:", exc)
+        products = []
+
     today_date = datetime.now().date().strftime("%Y-%m-%d")
     return render_template("index.html", products=products, today_date=today_date)
 
@@ -1641,10 +1705,22 @@ def product_detail(id):
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM reviews WHERE product_id=%s ORDER BY created_at DESC", (id,))
     reviews = cursor.fetchall()
+
+    ensure_reservations_table()
+    cleanup_expired_reservations()
+    cursor.execute("""
+        SELECT r.*, TIMESTAMPDIFF(DAY, NOW(), r.expires_at) AS days_left
+        FROM reservations r
+        WHERE r.user_id=%s AND r.product_id=%s AND r.status='reserved' AND r.expires_at > NOW()
+        ORDER BY r.reserved_at DESC
+        LIMIT 1
+    """, (session["user_id"], id) if "user_id" in session else (0, id))
+    active_reservation = cursor.fetchone() if "user_id" in session else None
+
     cursor.close()
     conn.close()
 
-    return render_template("product_details.html", product=product, related_products=related_products, reviews=reviews)
+    return render_template("product_details.html", product=product, related_products=related_products, reviews=reviews, active_reservation=active_reservation)
 
 # ==========================
 # ADD TO CART
@@ -1716,6 +1792,79 @@ def buy_now(product_id):
     conn.close()
 
     return redirect('/checkout')
+
+
+@app.route('/reserve_product/<int:product_id>', methods=['POST'])
+def reserve_product(product_id):
+    if 'user_id' not in session:
+        flash('Please login to reserve this item.', 'warning')
+        return redirect('/login')
+
+    if not ensure_reservations_table():
+        flash('Reservation service is currently unavailable.', 'danger')
+        return redirect(request.referrer or f'/product/{product_id}')
+
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM products WHERE product_id=%s', (product_id,))
+    product = cursor.fetchone()
+    if not product:
+        cursor.close()
+        conn.close()
+        flash('Product not found.', 'warning')
+        return redirect(request.referrer or '/')
+
+    quantity = request.form.get('quantity', 1)
+    try:
+        quantity = int(quantity)
+    except (TypeError, ValueError):
+        quantity = 1
+    quantity = max(1, min(quantity, 5))
+
+    cleanup_expired_reservations()
+    cursor.execute("""
+        SELECT COALESCE(SUM(quantity), 0) AS reserved_qty
+        FROM reservations
+        WHERE product_id=%s AND status='reserved' AND expires_at > NOW()
+    """, (product_id,))
+    reserved_row = cursor.fetchone()
+    reserved_qty = int(reserved_row['reserved_qty'] or 0) if reserved_row else 0
+    available_stock = int(product.get('stock') or 0) - reserved_qty
+
+    if available_stock < quantity:
+        cursor.close()
+        conn.close()
+        flash(f'Only {max(0, available_stock)} unit(s) can be reserved at the moment.', 'warning')
+        return redirect(request.referrer or f'/product/{product_id}')
+
+    expires_at = datetime.now() + timedelta(days=7)
+    cursor.execute("""
+        SELECT * FROM reservations
+        WHERE user_id=%s AND product_id=%s AND status='reserved' AND expires_at > NOW()
+        ORDER BY reserved_at DESC
+        LIMIT 1
+    """, (session['user_id'], product_id))
+    existing = cursor.fetchone()
+
+    if existing:
+        new_quantity = existing['quantity'] + quantity
+        cursor.execute(
+            "UPDATE reservations SET quantity=%s, expires_at=%s, updated_at=NOW() WHERE id=%s",
+            (new_quantity, expires_at, existing['id'])
+        )
+    else:
+        cursor.execute("""
+            INSERT INTO reservations (product_id, user_id, quantity, status, reserved_at, expires_at)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """, (product_id, session['user_id'], quantity, 'reserved', datetime.now(), expires_at))
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    flash(f'Product reserved successfully for 7 days. Please visit the showroom to complete the purchase.', 'success')
+    return redirect(f'/product/{product_id}')
+
 
 # ==========================
 # DYNAMIC UPDATE QUANTITY (AJAX)
@@ -2577,10 +2726,12 @@ def admin():
 
     ensure_products_columns()
     ensure_return_requests_table()
+    ensure_reservations_table()
     ensure_gold_rates_table()
     ensure_users_columns()
     ensure_order_tables()
     ensure_appointment_bookings_table()
+    cleanup_expired_reservations()
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM products ORDER BY product_id DESC")
@@ -2642,6 +2793,20 @@ def admin():
     """)
     return_requests = cursor.fetchall()
 
+    cursor.execute("SELECT COUNT(*) AS active_reservations FROM reservations WHERE status='reserved' AND expires_at > NOW()")
+    reservation_count_row = cursor.fetchone()
+    active_reservations_count = reservation_count_row.get("active_reservations", 0) if reservation_count_row else 0
+
+    cursor.execute("""
+        SELECT r.*, p.product_name, p.image AS product_image, u.full_name AS customer_name, u.email AS customer_email, u.mobile AS customer_phone
+        FROM reservations r
+        LEFT JOIN products p ON p.product_id = r.product_id
+        LEFT JOIN users u ON u.id = r.user_id
+        ORDER BY r.reserved_at DESC
+        LIMIT 20
+    """)
+    reservations = cursor.fetchall()
+
     cursor.execute("SELECT COUNT(*) AS pending_bookings FROM appointment_bookings WHERE status='Pending'")
     booking_count_row = cursor.fetchone()
     pending_bookings = booking_count_row.get("pending_bookings", 0) if booking_count_row else 0
@@ -2688,6 +2853,8 @@ def admin():
         scheduled_requests=scheduled_requests,
         completed_requests=completed_requests,
         rejected_requests=rejected_requests,
+        active_reservations_count=active_reservations_count,
+        reservations=reservations,
         pending_bookings=pending_bookings,
         appointment_bookings=appointment_bookings,
         password_requests=password_requests,
@@ -2920,6 +3087,22 @@ def delete_gold_rate(rate_id):
     cursor.close()
     conn.close()
     flash("Gold rate removed successfully.", "success")
+    return redirect("/admin")
+
+
+@app.route("/admin/update_order_status/<int:order_id>", methods=["POST"])
+def update_order_status(order_id):
+    if not is_admin_access():
+        return redirect("/admin_login")
+
+    new_status = (request.form.get("order_status", "Confirmed") or "Confirmed").strip()
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("UPDATE orders SET status=%s WHERE order_id=%s", (new_status, order_id))
+    conn.commit()
+    cursor.close()
+    conn.close()
+    flash("Order status updated successfully.", "success")
     return redirect("/admin")
 
 
@@ -3453,5 +3636,3 @@ if __name__ == "__main__":
         port=int(os.environ.get("PORT", 5000)),
         debug=os.environ.get("FLASK_DEBUG", "False").lower() in ["true", "1", "yes"]
     )
-
-    

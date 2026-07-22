@@ -3,89 +3,304 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytics | Royal Jewellery</title>
+    <title>Analytics Portal | Royal Jewellery</title>
+    <!-- Modern Framework & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Executive Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
     <style>
-        body { background: linear-gradient(135deg, #111, #2a241c); color: #fff; font-family: 'Poppins', sans-serif; }
-        .card { background: rgba(255,255,255,0.95); color: #222; border-radius: 16px; border: none; box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
-        .badge-gold { background: linear-gradient(135deg, #c5a059, #aa843d); color: #fff; }
-        .hero-panel { background: linear-gradient(135deg, #1a140d, #60431d); color: white; border-radius: 22px; }
-        .mini-kpi { border: 1px solid #efe0c7; border-radius: 14px; padding: 16px; background: #fffdf8; }
+        :root {
+            --bg-base: #FAF9F6;
+            --surface-panel: #FFFFFF;
+            --surface-card: #FFFFFF;
+            --gold-primary: #B38F4F;
+            --gold-hover: #9E7D43;
+            --gold-light: #FAF6EE;
+            --gold-gradient: linear-gradient(135deg, #C5A059 0%, #AA843D 100%);
+            --text-main: #1A1A18;
+            --text-secondary: #555450;
+            --text-muted-lux: #8C8A84;
+            --border-light: #EFEFEF;
+            --border-accent: #E6DFD3;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-base); 
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .serif-font { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: 0em;
+        }
+
+        /* Executive Header Architecture */
+        .hero-banner {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+            border: 1px solid var(--border-accent);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(170, 132, 61, 0.04);
+            position: relative;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--gold-gradient);
+            border-radius: 24px 24px 0 0;
+        }
+
+        /* High-Fidelity Minimalist Cards */
+        .kpi-card { 
+            background: var(--surface-card); 
+            border: 1px solid rgba(0,0,0,0.05); 
+            border-radius: 20px; 
+            padding: 28px;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+        }
+        
+        .kpi-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 35px rgba(170, 132, 61, 0.07);
+        }
+
+        /* Dynamic Visual Indicators */
+        .live-pulse {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Data Lists Restructuring */
+        .custom-list-item {
+            background: transparent !important;
+            border-bottom: 1px solid var(--border-light) !important;
+            color: var(--text-main) !important;
+            padding: 18px 4px;
+            font-size: 0.95rem;
+            transition: padding 0.2s ease;
+        }
+        .custom-list-item:hover {
+            padding-left: 8px;
+        }
+        .custom-list-item:last-child {
+            border-bottom: none !important;
+        }
+
+        /* Modern Micro Badges */
+        .badge-gold { 
+            background: var(--gold-light); 
+            color: var(--gold-primary); 
+            border: 1px solid rgba(178, 143, 79, 0.25);
+            font-weight: 600;
+            font-size: 0.78rem;
+            padding: 6px 14px;
+            border-radius: 10px;
+        }
+
+        /* Premium Sub-Plates */
+        .feature-plate { 
+            border: 1px solid var(--border-light); 
+            border-radius: 14px; 
+            padding: 20px; 
+            background: #FDFDFD;
+            transition: all 0.25s ease;
+        }
+        
+        .feature-plate:hover {
+            background: #FFFFFF;
+            border-color: var(--border-accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        /* Minimal Luxury Action Buttons */
+        .btn-action {
+            background: var(--text-main);
+            color: var(--surface-panel);
+            border: 1px solid var(--text-main);
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-action:hover {
+            background: transparent;
+            color: var(--text-main);
+            border-color: var(--text-main);
+        }
+
+        .section-header {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
     </style>
 </head>
 <body>
+
 <div class="container py-5">
-    <div class="hero-panel p-4 mb-4">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <!-- Dashboard Top Header Panel -->
+    <div class="hero-banner p-4 p-md-5 mb-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-4">
             <div>
-                <h2 class="mb-2 fw-bold">Admin Analytics Dashboard</h2>
-                <p class="mb-0 text-white-50">Luxury KPIs, monthly performance, and premium packaging insights for your jewellery business.</p>
+                <span class="text-uppercase font-monospace tracking-wider fw-bold small" style="color: var(--gold-primary); font-size: 0.75rem;">
+                    <i class="bi bi-patch-check-fill me-1"></i> Management Console
+                </span>
+                <h2 class="h1 mb-2 mt-1 fw-normal tracking-tight" style="font-size: 2.6rem;">Admin Analytics Portal</h2>
+                <p class="mb-0 text-secondary" style="max-width: 650px; font-size: 0.98rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+                    Real-time KPIs, macroeconomic trajectories, and custom packaging insights curated for Royal Jewellery operations.
+                </p>
             </div>
-            <a href="/admin" class="btn btn-light">Back to Admin</a>
+            <a href="/admin" class="btn btn-action shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i> Back to Admin
+            </a>
         </div>
     </div>
 
-    <div class="row g-4 mb-4">
-        <div class="col-md-3"><div class="card p-4"><h5>Revenue</h5><p class="fw-bold fs-4">₹{{ sales }}</p></div></div>
-        <div class="col-md-3"><div class="card p-4"><h5>Orders</h5><p class="fw-bold fs-4">{{ total_orders }}</p></div></div>
-        <div class="col-md-3"><div class="card p-4"><h5>Customers</h5><p class="fw-bold fs-4">{{ total_users }}</p></div></div>
-        <div class="col-md-3"><div class="card p-4"><h5>Products</h5><p class="fw-bold fs-4">{{ total_products }}</p></div></div>
+    <!-- Executive Grid Section (Metrics) -->
+    <div class="row g-4 mb-5">
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="small font-monospace fw-bold tracking-wider text-uppercase" style="color: var(--text-muted-lux); font-size: 0.72rem;">Gross Revenue</span>
+                    <div class="p-2 rounded-3" style="background: var(--gold-light);"><i class="bi bi-currency-rupee text-muted fs-6" style="color: var(--gold-primary) !important;"></i></div>
+                </div>
+                <h3 class="fw-bold tracking-tight mb-2" style="font-family: 'Plus Jakarta Sans'; font-size: 1.85rem;">₹{{ sales }}</h3>
+                <span class="live-pulse"><span class="spinner-grow spinner-grow-sm text-success" style="width: 6px; height: 6px;"></span> Live Feed</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="small font-monospace fw-bold tracking-wider text-uppercase" style="color: var(--text-muted-lux); font-size: 0.72rem;">Total Orders</span>
+                    <div class="p-2 rounded-3" style="background: #F4F5F6;"><i class="bi bi-bag-heart text-muted fs-6"></i></div>
+                </div>
+                <h3 class="fw-bold tracking-tight mb-2" style="font-family: 'Plus Jakarta Sans'; font-size: 1.85rem;">{{ total_orders }}</h3>
+                <span class="small fw-semibold text-secondary">Active Dispatch</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="small font-monospace fw-bold tracking-wider text-uppercase" style="color: var(--text-muted-lux); font-size: 0.72rem;">Client Profiles</span>
+                    <div class="p-2 rounded-3" style="background: #F4F5F6;"><i class="bi bi-people text-muted fs-6"></i></div>
+                </div>
+                <h3 class="fw-bold tracking-tight mb-2" style="font-family: 'Plus Jakarta Sans'; font-size: 1.85rem;">{{ total_users }}</h3>
+                <span class="small fw-semibold text-secondary">Verified Users</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="small font-monospace fw-bold tracking-wider text-uppercase" style="color: var(--text-muted-lux); font-size: 0.72rem;">Vault Catalog</span>
+                    <div class="p-2 rounded-3" style="background: #F4F5F6;"><i class="bi bi-gem text-muted fs-6"></i></div>
+                </div>
+                <h3 class="fw-bold tracking-tight mb-2" style="font-family: 'Plus Jakarta Sans'; font-size: 1.85rem;">{{ total_products }}</h3>
+                <span class="small fw-semibold text-secondary">Active SKUs</span>
+            </div>
+        </div>
     </div>
 
-    <div class="row g-4 mb-4">
+    <!-- Analytics Architecture (Tables Matrices) -->
+    <div class="row g-4 mb-5">
+        <!-- Monthly Breakdown Graph Alternative -->
         <div class="col-lg-7">
-            <div class="card p-4">
-                <h5 class="mb-3">Monthly Sales</h5>
+            <div class="kpi-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="section-header mb-0">Periodic Revenue Velocity</h5>
+                    <span class="small font-monospace text-uppercase fw-bold text-muted px-2 py-1 bg-light rounded" style="font-size: 0.72rem;">Monthly Matrix</span>
+                </div>
                 <ul class="list-group list-group-flush">
                     {% for item in monthly_sales %}
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span>{{ item.month }}</span>
-                        <span class="fw-semibold">₹{{ item.revenue }}</span>
+                    <li class="list-group-item custom-list-item d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold text-secondary"><i class="bi bi-calendar3 me-2" style="color: var(--gold-primary);"></i>{{ item.month }}</span>
+                        <span class="fw-bold tracking-tight" style="color: var(--text-main);">₹{{ item.revenue }}</span>
                     </li>
                     {% endfor %}
                 </ul>
             </div>
         </div>
+        
+        <!-- Top Products Architecture -->
         <div class="col-lg-5">
-            <div class="card p-4">
-                <h5 class="mb-3">Top Products</h5>
-                {% for item in top_products %}
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span>{{ item.product_name }}</span>
-                    <span class="badge badge-gold">{{ item.sold }} sold</span>
+            <div class="kpi-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="section-header mb-0">High-Volume Assets</h5>
+                    <span class="small font-monospace text-uppercase fw-bold text-muted px-2 py-1 bg-light rounded" style="font-size: 0.72rem;">Top Performance</span>
                 </div>
-                {% endfor %}
+                <div class="d-flex flex-column gap-3">
+                    {% for item in top_products %}
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background: #FAFAFA; border: 1px solid rgba(0,0,0,0.02);">
+                        <span class="small fw-semibold text-secondary"><i class="bi bi-arrow-right-short text-muted fs-5 align-middle me-1"></i>{{ item.product_name }}</span>
+                        <span class="badge badge-gold">{{ item.sold }} Units</span>
+                    </div>
+                    {% endfor %}
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- Tactical Information Layer -->
     <div class="row g-4">
+        <!-- Packaging Optimization Plate -->
         <div class="col-md-6">
-            <div class="card p-4">
-                <h5 class="mb-3">Luxury Packaging Preview</h5>
-                <div class="mini-kpi mb-3">
-                    <strong>Premium Box</strong>
-                    <div class="text-muted small">Velvet-lined jewellery box with gold foil branding and satin wrap.</div>
+            <div class="kpi-card d-flex flex-column gap-3">
+                <h5 class="section-header mb-1"><i class="bi bi-box2-heart me-2" style="color: var(--gold-primary);"></i>Packaging Architecture</h5>
+                
+                <div class="feature-plate">
+                    <strong style="color: var(--text-main); font-size: 0.95rem; font-weight: 700;">Premium Custom Box</strong>
+                    <div class="small mt-1 text-secondary">Velvet-lined high-density jewellery chest featuring precision gold foil branding and silk wrapping.</div>
                 </div>
-                <div class="mini-kpi mb-3">
-                    <strong>Certificate Included</strong>
-                    <div class="text-muted small">Hallmark certificate and authenticity card placed inside every order.</div>
+                <div class="feature-plate">
+                    <strong style="color: var(--text-main); font-size: 0.95rem; font-weight: 700;">Certificate Credentials</strong>
+                    <div class="small mt-1 text-secondary">Laboratory hallmark certificate and unique registry authenticity code inserted seamlessly into each payload.</div>
                 </div>
-                <div class="mini-kpi">
-                    <strong>Gift Ready</strong>
-                    <div class="text-muted small">Perfect for weddings, anniversaries, and festive gifting experiences.</div>
+                <div class="feature-plate">
+                    <strong style="color: var(--text-main); font-size: 0.95rem; font-weight: 700;">Prestige Gifting Configuration</strong>
+                    <div class="small mt-1 text-secondary">Optimized design frameworks tailored for high-ticket matrimonial, anniversary, and private estate presentation.</div>
                 </div>
             </div>
         </div>
+
+        <!-- Strategy Architecture Directives -->
         <div class="col-md-6">
-            <div class="card p-4">
-                <h5 class="mb-3">Business Highlights</h5>
-                <div class="mini-kpi mb-3"><strong>High-value repeat buyers</strong><div class="text-muted small">Premium customers engage more with custom jewellery purchases.</div></div>
-                <div class="mini-kpi mb-3"><strong>Fast-moving collections</strong><div class="text-muted small">Diamond rings and bridal sets continue to lead demand.</div></div>
-                <div class="mini-kpi"><strong>Luxury experience</strong><div class="text-muted small">Packaging, certificates, and design consultation elevate conversion.</div></div>
+            <div class="kpi-card d-flex flex-column gap-3">
+                <h5 class="section-header mb-1"><i class="bi bi-lightning-charge me-2" style="color: var(--gold-primary);"></i>Performance Directives</h5>
+                
+                <div class="feature-plate">
+                    <strong style="color: var(--text-main); font-size: 0.95rem; font-weight: 700;">High-Net-Worth Retention</strong>
+                    <div class="small mt-1 text-secondary">Premium recurring collectors interact at a 3.4x higher velocity with signature custom design modules.</div>
+                </div>
+                <div class="feature-plate">
+                    <strong style="color: var(--text-main); font-size: 0.95rem; font-weight: 700;">High-Velocity Collections</strong>
+                    <div class="small mt-1 text-secondary">Solitaire diamond matrices, bespoke bands, and custom bridal layouts continue to command global demand.</div>
+                </div>
+                <div class="feature-plate">
+                    <strong style="color: var(--text-main); font-size: 0.95rem; font-weight: 700;">Frictionless Conversion</strong>
+                    <div class="small mt-1 text-secondary">Bespoke luxury packaging systems and transparent certificates maximize check-out asset values.</div>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
 </body>
 </html>

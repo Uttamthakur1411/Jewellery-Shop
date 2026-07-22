@@ -4,90 +4,261 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gold Rate Today | Royal Jewellery</title>
+    <!-- Modern UI Framework & Typography -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
     <style>
-        body { font-family: 'Poppins', sans-serif; min-height: 100vh; background: radial-gradient(circle at top, rgba(255, 221, 146, 0.14), transparent 20%), linear-gradient(135deg, #0f1014, #141217 85%); color: #f4f0e8; }
-        .page-shell { min-height: 100vh; padding: 70px 0; }
-        .page-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; box-shadow: 0 32px 80px rgba(0,0,0,0.35); backdrop-filter: blur(18px); }
-        .hero-panel { background: rgba(17,17,17,0.70); border: 1px solid rgba(255,255,255,0.08); border-radius: 28px; padding: 2rem; margin-bottom: 1.5rem; }
-        .text-gold { color: #f7c46b !important; }
-        .btn-gold { background: linear-gradient(135deg, #c5a059, #ab7d2d); color: white; border: none; letter-spacing: 0.02em; box-shadow: 0 14px 30px rgba(197,160,89,0.25); }
-        .btn-gold:hover { background: linear-gradient(135deg, #d7b16a, #c19b3e); }
-        .display-6 { font-size: 2.6rem; line-height: 1.05; }
-        .rate-card { border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.04); border-radius: 26px; padding: 2rem; min-height: 220px; transition: transform 0.25s ease, background 0.25s ease; }
-        .rate-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.08); }
-        .rate-card h5 { color: #f1e3b9; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.95rem; }
-        .rate-card p { color: rgba(244,240,232,0.75); margin-top: 1rem; }
-        .gold-highlight { display: inline-block; background: rgba(247,196,107,0.15); border-radius: 999px; padding: 8px 14px; color: #f7c46b; font-weight: 600; }
-        .hero-subtitle { color: rgba(244,240,232,0.72); font-size: 1rem; max-width: 740px; }
-        .rate-grid { margin-top: 1rem; }
-        .store-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; overflow: hidden; margin-top: 1.5rem; }
-        .store-map { min-height: 300px; background: linear-gradient(135deg, rgba(247,196,107,0.18), rgba(15,16,20,0.95)); display: flex; align-items: center; justify-content: center; position: relative; }
-        .store-map::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 25%, rgba(255,255,255,0.16) 0 7px, transparent 8px), radial-gradient(circle at 72% 32%, rgba(255,255,255,0.16) 0 6px, transparent 7px), radial-gradient(circle at 42% 72%, rgba(255,255,255,0.16) 0 6px, transparent 7px), linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.10) 50%, transparent 100%); }
-        .store-map .content { position: relative; z-index: 1; text-align: center; max-width: 360px; color: white; }
-        .store-details { padding: 1.5rem; }
-        .store-chip { display: inline-block; background: rgba(247,196,107,0.16); color: #f7c46b; padding: 6px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+        :root {
+            --bg-base: #FAF9F6;
+            --surface-panel: #FFFFFF;
+            --surface-card: #FFFFFF;
+            --gold-primary: #B38F4F;
+            --gold-hover: #9E7D43;
+            --gold-light: #FAF6EE;
+            --gold-gradient: linear-gradient(135deg, #C5A059 0%, #AA843D 100%);
+            --text-main: #1A1A18;
+            --text-secondary: #555450;
+            --text-muted-lux: #8C8A84;
+            --border-light: #EFEFEF;
+            --border-accent: #E6DFD3;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-base); 
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .serif-font { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .page-shell { padding: 60px 0; }
+
+        /* Premium Top Panel */
+        .hero-banner {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+            border: 1px solid var(--border-accent);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(170, 132, 61, 0.04);
+            position: relative;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--gold-gradient);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .gold-highlight {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gold-light);
+            border: 1px solid rgba(178, 143, 79, 0.25);
+            border-radius: 10px;
+            padding: 6px 14px;
+            color: var(--gold-primary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* Clean Rate Grid Architecture */
+        .rate-card { 
+            background: var(--surface-card);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 20px; 
+            padding: 32px; 
+            min-height: 230px; 
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+        }
+        
+        .rate-card:hover { 
+            border-color: var(--border-accent);
+            transform: translateY(-4px); 
+            box-shadow: 0 20px 35px rgba(170, 132, 61, 0.07);
+        }
+
+        .rate-card h5 { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-muted-lux); 
+            letter-spacing: 0.06em; 
+            text-transform: uppercase; 
+            font-size: 0.78rem; 
+            font-weight: 700;
+        }
+
+        .rate-card .price-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 12px 0;
+        }
+
+        /* Store Locator Layout */
+        .store-card { 
+            background: var(--surface-panel); 
+            border: 1px solid var(--border-light); 
+            border-radius: 24px; 
+            overflow: hidden; 
+            margin-top: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+        }
+
+        .store-map { 
+            min-height: 100%; 
+            background: linear-gradient(135deg, #FAF6EE 0%, #F3ECE0 100%); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 40px;
+            border-right: 1px solid var(--border-light);
+        }
+
+        .store-chip { 
+            display: inline-block; 
+            background: #FFFFFF; 
+            color: var(--gold-primary); 
+            border: 1px solid var(--border-accent);
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            font-size: 0.78rem; 
+            font-weight: 600; 
+            letter-spacing: 0.04em; 
+            text-transform: uppercase; 
+        }
+
+        .store-details { padding: 40px; }
+
+        /* Premium Executive Buttons */
+        .btn-gold { 
+            background: var(--text-main); 
+            color: #FFFFFF; 
+            border: 1px solid var(--text-main); 
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 12px 28px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-gold:hover { 
+            background: transparent; 
+            color: var(--text-main); 
+            border-color: var(--text-main);
+        }
+
+        .btn-outline-lux {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-accent);
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 12px 28px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-lux:hover {
+            background: var(--gold-light);
+            color: var(--gold-primary);
+            border-color: var(--gold-primary);
+        }
     </style>
 </head>
 <body>
+
 <div class="container page-shell">
-    <div class="page-card p-4 p-md-5">
-        <div class="hero-panel">
-            <div class="d-flex flex-column gap-3">
-                <div>
-                    <span class="gold-highlight">Gold Rate Today</span>
-                    <h1 class="mt-3 mb-2 text-gold" style="font-size: 2.8rem;">Live bullion rates for premium jewellery.</h1>
-                    <p class="hero-subtitle">Stay ahead with the latest 18K, 22K and 24K gold prices so you can plan your purchase with confidence.</p>
-                </div>
-                <div class="d-flex flex-wrap gap-3 align-items-center">
-                    <span class="badge bg-light text-dark">Updated Today</span>
-                    <span class="badge" style="background: rgba(247,196,107,0.18); color: #f7c46b;">Trusted pricing</span>
-                </div>
+    <!-- Main Content Envelope -->
+    <div class="hero-banner p-4 p-md-5 mb-4">
+        <div class="d-flex flex-column gap-3">
+            <div>
+                <span class="gold-highlight"><i class="bi bi-clock-history me-1"></i> Gold Rate Today</span>
+                <h1 class="mt-3 mb-2 tracking-tight" style="font-size: 2.6rem;">Live bullion rates for premium jewellery.</h1>
+                <p class="text-secondary mb-0" style="max-width: 700px; font-size: 1rem;">
+                    Stay ahead with the latest 18K, 22K and 24K gold prices so you can plan your purchase with confidence.
+                </p>
             </div>
-        </div>
-        <div class="row rate-grid g-4">
-            {% for key, item in rates.items() %}
-            <div class="col-md-4">
-                <div class="rate-card">
-                    <h5>{{ item.label }}</h5>
-                    <div class="display-6 fw-bold text-gold">₹{{ "{:,.0f}".format(item.rate) }}/g</div>
-                    <p>Current market reference for premium jewellery and investment planning.</p>
-                </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
+                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2" style="font-size: 0.8rem; font-weight: 600;">
+                    <span class="spinner-grow spinner-grow-sm me-1" style="width: 6px; height: 6px;"></span> Market Live
+                </span>
+                <span class="badge bg-light text-secondary border px-3 py-2" style="font-size: 0.8rem; font-weight: 500;">Trusted Exchange Pricing</span>
             </div>
-            {% endfor %}
-        </div>
-        <div class="card store-card">
-            <div class="row g-0">
-                <div class="col-lg-6">
-                    <div class="store-map p-4">
-                        <div class="content">
-                            <span class="store-chip mb-3">Google Map Preview</span>
-                            <h3 class="mb-2">Visit our flagship store</h3>
-                            <p class="mb-0">Luxury consultations, private previews, and bespoke design appointments are available daily.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 store-details">
-                    <h3 class="mb-3 text-gold">Store Locator</h3>
-                    <p class="text-white-50 mb-4">Find the nearest Royal Jewellery boutique and schedule a premium visit with our experts.</p>
-                    <div class="mb-3">
-                        <h6 class="fw-semibold text-white">Nearest Store</h6>
-                        <p class="mb-1 text-white">Royal Jewellery, Hazratganj</p>
-                        <p class="small text-white-50 mb-0">Lucknow · 5 mins from the main market</p>
-                    </div>
-                    <div class="mb-4">
-                        <h6 class="fw-semibold text-white">Opening Hours</h6>
-                        <p class="mb-1 text-white">Mon–Sat: 10:00 AM – 8:30 PM</p>
-                        <p class="small text-white-50 mb-0">Sunday: 11:00 AM – 6:00 PM</p>
-                    </div>
-                    <a href="/contact" class="btn btn-gold px-4">Book Visit</a>
-                </div>
-            </div>
-        </div>
-        <div class="d-flex justify-content-end mt-4">
-            <a href="/" class="btn btn-gold px-5">Back to Home</a>
         </div>
     </div>
+
+    <!-- Pricing Grid Matrix -->
+    <div class="row g-4">
+        {% for key, item in rates.items() %}
+        <div class="col-md-4">
+            <div class="rate-card d-flex flex-column justify-content-between">
+                <div>
+                    <h5>{{ item.label }}</h5>
+                    <div class="price-display">₹{{ "{:,.0f}".format(item.rate) }}<span style="font-size: 1rem; color: var(--text-muted-lux); font-weight: 500;"> / per g</span></div>
+                </div>
+                <p class="small text-secondary mb-0" style="line-height: 1.5;">Current market reference for premium jewellery and investment planning.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Clean Corporate Boutique Locator -->
+    <div class="card store-card">
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <div class="store-map">
+                    <div class="text-center">
+                        <span class="store-chip mb-3"><i class="bi bi-geo-alt-fill me-1"></i> Flagship Showroom</span>
+                        <h3 class="my-2" style="font-size: 1.7rem;">Visit Our Boutique</h3>
+                        <p class="small text-secondary mb-0" style="max-width: 300px; margin: 0 auto;">Luxury consultations, private previews, and bespoke design appointments are available daily.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 store-details">
+                <div class="d-flex flex-column justify-content-between h-100">
+                    <div>
+                        <h4 class="mb-3 serif-font" style="font-size: 1.6rem;">Store Locator</h4>
+                        <p class="text-secondary small mb-4">Find the nearest Royal Jewellery boutique and schedule a premium visit with our experts.</p>
+                        
+                        <div class="row g-4">
+                            <div class="col-sm-6">
+                                <h6 class="fw-bold text-uppercase font-monospace text-muted mb-2" style="font-size: 0.72rem;">Nearest Location</h6>
+                                <p class="mb-1 fw-semibold text-main">Royal Jewellery, Hazratganj</p>
+                                <p class="small text-muted mb-0">Lucknow · 5 mins from main market</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <h6 class="fw-bold text-uppercase font-monospace text-muted mb-2" style="font-size: 0.72rem;">Boutique Hours</h6>
+                                <p class="mb-1 text-secondary small"><span class="fw-medium text-main">Mon–Sat:</span> 10:00 AM – 8:30 PM</p>
+                                <p class="small text-secondary mb-0"><span class="fw-medium text-main">Sunday:</span> 11:00 AM – 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-top d-flex justify-content-start gap-3">
+                        <a href="/contact" class="btn btn-gold">Book Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Utility Footer -->
+    <div class="d-flex justify-content-end mt-4">
+        <a href="/" class="btn btn-outline-lux px-4">Back to Homepage</a>
+    </div>
 </div>
+
 </body>
 </html>
