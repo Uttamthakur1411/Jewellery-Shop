@@ -13,8 +13,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <style>
-        body { font-family: 'Poppins', sans-serif; background: #fcfbfa; color: #222; }
+        /* Global Page Reset Fixes */
+        *, *::before, *::after {
+            box-sizing: border-box !important;
+        }
+
+        html, body {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: hidden !important;
+            font-family: 'Poppins', sans-serif; 
+            background: #fcfbfa; 
+            color: #222; 
+        }
+
         h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        /* Navigation Styles */
         .premium-nav { background: linear-gradient(135deg, #111, #2a241c); color: #fff; padding: 14px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
         .premium-nav .logo { font-weight: 700; letter-spacing: 1px; }
         .premium-nav .nav-links a { color: #fff; text-decoration: none; margin-left: 16px; }
@@ -23,6 +38,7 @@
         .premium-nav form input { min-width: 0; width: 180px; }
         .premium-nav .nav-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
         .premium-nav .nav-links a { margin-left: 0; }
+
         @media (max-width: 900px) {
             .premium-nav { flex-direction: column; align-items: stretch; gap: 14px; }
             .premium-nav form { width: 100%; }
@@ -40,6 +56,71 @@
             .premium-nav { padding: 16px; }
             .premium-nav .nav-links a { flex: 1 1 100%; }
         }
+
+        /* Responsive Product Grid & Cards Overrides */
+        .products-container, .product-grid, .grid, .row.products {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            gap: 20px !important;
+            width: 100% !important;
+            max-width: 1200px !important;
+            margin: 0 auto !important;
+            padding: 20px 15px !important;
+            box-sizing: border-box !important;
+        }
+
+        .product-card, .card, div[class*="card"] {
+            flex: 1 1 260px !important;
+            max-width: 300px !important;
+            min-width: 250px !important;
+            width: 100% !important;
+            background: #ffffff !important;
+            border: 1px solid #eee !important;
+            border-radius: 12px !important;
+            padding: 15px !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            box-sizing: border-box !important;
+        }
+
+        .product-card img, .card img {
+            width: 100% !important;
+            height: 200px !important;
+            object-fit: cover !important;
+            border-radius: 8px !important;
+            display: block !important;
+        }
+
+        .product-card h3, .product-card h4, .product-card .title, .card-title {
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+            word-break: break-word !important;
+            overflow-wrap: break-word !important;
+            white-space: normal !important;
+            margin: 12px 0 6px 0 !important;
+            text-align: center !important;
+        }
+
+        .product-card .price, .card-price {
+            font-size: 1.2rem !important;
+            font-weight: 700 !important;
+            color: #c5a059 !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+            margin: 6px 0 !important;
+        }
+
+        @media (max-width: 576px) {
+            .product-card, .card, div[class*="card"] {
+                flex: 1 1 100% !important;
+                max-width: 100% !important;
+            }
+        }
+
+        /* Footer Styles */
         footer {
             background: #111;
             color: #f4f0e8;
@@ -91,8 +172,18 @@
 
 <style>
 .chatbot-float{position:fixed;right:20px;bottom:20px;z-index:9999;}
-.chatbot-toggle{border:none;background:linear-gradient(135deg,#c5a059,#aa843d);color:#fff;border-radius:50%;width:56px;height:56px;font-size:1.25rem;box-shadow:0 10px 25px rgba(0,0,0,.2);} .chatbot-panel{display:none;width:320px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.2);overflow:hidden;margin-bottom:10px;} .chatbot-header{background:#111;color:#fff;padding:12px 14px;font-weight:600;} .chatbot-body{padding:12px;max-height:260px;overflow:auto;background:#faf7f2;} .chat-msg{padding:8px 10px;border-radius:10px;margin-bottom:8px;font-size:.92rem;} .chat-msg.bot{background:#f3e8c9;color:#5a4517;} .chat-msg.user{background:#111;color:#fff;text-align:right;} .chatbot-footer{display:flex;gap:8px;padding:10px;border-top:1px solid #eee;} .chatbot-footer input{flex:1;padding:8px 10px;border:1px solid #ddd;border-radius:8px;} .chatbot-footer button{width:auto;padding:8px 12px;border:none;border-radius:8px;background:#c5a059;color:#fff;}
+.chatbot-toggle{border:none;background:linear-gradient(135deg,#c5a059,#aa843d);color:#fff;border-radius:50%;width:56px;height:56px;font-size:1.25rem;box-shadow:0 10px 25px rgba(0,0,0,.2);} 
+.chatbot-panel{display:none;width:320px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.2);overflow:hidden;margin-bottom:10px;} 
+.chatbot-header{background:#111;color:#fff;padding:12px 14px;font-weight:600;} 
+.chatbot-body{padding:12px;max-height:260px;overflow:auto;background:#faf7f2;} 
+.chat-msg{padding:8px 10px;border-radius:10px;margin-bottom:8px;font-size:.92rem;} 
+.chat-msg.bot{background:#f3e8c9;color:#5a4517;} 
+.chat-msg.user{background:#111;color:#fff;text-align:right;} 
+.chatbot-footer{display:flex;gap:8px;padding:10px;border-top:1px solid #eee;} 
+.chatbot-footer input{flex:1;padding:8px 10px;border:1px solid #ddd;border-radius:8px;} 
+.chatbot-footer button{width:auto;padding:8px 12px;border:none;border-radius:8px;background:#c5a059;color:#fff;}
 </style>
+
 <script>
 function toggleChat(){const panel=document.getElementById('chatbotPanel');panel.style.display=panel.style.display==='block'?'none':'block';}
 function sendChatMessage(){const input=document.getElementById('chatInput');const body=document.getElementById('chatbotBody');const text=input.value.trim();if(!text)return;body.innerHTML+=`<div class='chat-msg user'>${text}</div>`;const reply=replyTo(text);body.innerHTML+=`<div class='chat-msg bot'>${reply}</div>`;body.scrollTop=body.scrollHeight;input.value='';}
