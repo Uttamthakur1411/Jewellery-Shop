@@ -586,49 +586,58 @@
     </div>
 </section>
 
-<section class="container py-5 border-top">
-    <div class="text-center mb-5">
-        <h2 class="fw-bold">Featured Collection</h2>
-        <div class="text-gold mb-2">♦ ♦ ♦</div>
-        <p class="text-muted text-uppercase small tracking-wider">Most Loved Jewellery</p>
+<section class="container py-4 border-top">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold fs-3">Featured Collection</h2>
+        <div class="text-gold mb-1">♦ ♦ ♦</div>
+        <p class="text-muted text-uppercase small tracking-wider mb-0">Most Loved Jewellery</p>
     </div>
 
-    <div class="row g-4 justify-content-center">
+    <!-- g-2 g-md-4 se mobile par gap thoda chota aur clean lagega -->
+    <div class="row g-2 g-md-4 justify-content-center">
         {% for p in products %}
-        <!-- Mobile: 1 Card (col-12) | Tablet: 2 Cards (col-sm-6) | Laptop: 3 Cards (col-md-4) | Desktop: 4 Cards (col-lg-3) -->
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="card product-card shadow-sm h-100">
+        <!-- Mobile: 2 Cards (col-6) | Tablet: 3 Cards (col-md-4) | Laptop/Desktop: 4 Cards (col-lg-3) -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card product-card shadow-sm h-100 border-0 rounded-3">
                 
-                <!-- Image Wrapper with fixed height -->
-                <div style="height: 220px; overflow: hidden;">
-                    <img src="{{ product_image_url(p.image) }}" class="card-img-top product-image w-100 h-100" style="object-fit: cover;" alt="{{ p.product_name }}">
+                <!-- Image height mobile ke hisab se 150px aur desktop par 200px -->
+                <div style="height: 150px;" class="position-relative overflow-hidden rounded-top">
+                    <img src="{{ product_image_url(p.image) }}" class="w-100 h-100" style="object-fit: cover;" alt="{{ p.product_name }}">
                 </div>
 
-                <div class="card-body d-flex flex-column text-center p-3">
-                    <h5 class="fw-bold mb-2 text-dark" style="font-size: 1.1rem; word-break: break-word;">{{ p.product_name }}</h5>
-                    <p class="card-text text-muted mb-3 small" style="height: 40px; overflow: hidden;">{{ p.description }}</p>
-                    <h4 class="text-gold fw-bold mt-auto mb-3" style="white-space: nowrap;">₹ {{ p.price }}</h4>
+                <div class="card-body d-flex flex-column text-center p-2 p-md-3">
+                    <!-- Title -->
+                    <h6 class="fw-bold mb-1 text-dark text-truncate" style="font-size: 0.95rem;">{{ p.product_name }}</h6>
                     
-                    <div class="d-grid gap-2">
+                    <!-- Description (Mobile par single line) -->
+                    <p class="card-text text-muted mb-2 small text-truncate" style="font-size: 0.78rem;">{{ p.description }}</p>
+                    
+                    <!-- Price -->
+                    <h6 class="text-gold fw-bold mt-auto mb-2" style="color: #c5a059; font-size: 1rem;">₹ {{ p.price }}</h6>
+                    
+                    <!-- Compact Buttons -->
+                    <div class="d-grid gap-1">
                         <form action="/add_to_cart/{{ p.product_id }}" method="POST" class="m-0">
-                            <button type="submit" class="btn btn-gold-action w-100 py-2">
-                                <i class="bi bi-cart-plus-fill me-2"></i> Add to Cart
+                            <button type="submit" class="btn btn-gold-action w-100 py-1 btn-sm fw-semibold">
+                                <i class="bi bi-cart-plus-fill me-1"></i> Add to Cart
                             </button>
                         </form>
-                        <a href="/add_wishlist/{{ p.product_id }}" class="btn btn-outline-luxury py-2">
-                            <i class="bi bi-heart-fill me-2"></i> Wishlist
-                        </a>
-                        <a href="/product/{{ p.product_id }}" class="btn btn-light text-dark btn-sm mt-1 py-2 border">
-                            <i class="bi bi-eye-fill me-2"></i> View Details
-                        </a>
+                        <div class="d-flex gap-1 mt-1">
+                            <a href="/add_wishlist/{{ p.product_id }}" class="btn btn-outline-luxury py-1 btn-sm w-50">
+                                <i class="bi bi-heart-fill"></i>
+                            </a>
+                            <a href="/product/{{ p.product_id }}" class="btn btn-light text-dark btn-sm py-1 w-50 border">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
         {% endfor %}
     </div>
 </section>
-
 <section class="rate-section bg-dark text-white py-5">
     <div class="container">
         <div class="row text-center">
