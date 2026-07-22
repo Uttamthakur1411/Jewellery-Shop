@@ -1,5 +1,3 @@
-import socket
-
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -9,20 +7,17 @@ def register():
         password = request.form.get("password", "").strip()
         gender = request.form.get("gender", "").strip()
 
+        # Validation
         if not email or not password:
             flash("Email aur Password dono bharne zaroori hain!")
             return redirect("/register")
 
         conn = None
         try:
-            # Connect with strict timeout to prevent infinite loading/hanging
             conn = get_connection()
-            if hasattr(conn, 'set_timeout'):
-                conn.set_timeout(5)
-                
             cursor = conn.cursor()
 
-            # Check if user already exists
+            # 1. Pehle check karein ki Email pehle se toh nahi hai
             cursor.execute("SELECT id FROM users WHERE email = %s", (email,))
             user = cursor.fetchone()
 
@@ -30,10 +25,10 @@ def register():
                 flash("Yeh Email pehle se registered hai!")
                 return redirect("/register")
 
-            # Hash Password
+            # 2. Password ko safe hash karein
             hash_password = generate_password_hash(password)
 
-            # Insert User
+            # 3. Direct Database me Save karein (Bina kisi mail ke)
             cursor.execute("""
                 INSERT INTO users (full_name, email, mobile, password, gender)
                 VALUES (%s, %s, %s, %s, %s)
@@ -42,6 +37,7 @@ def register():
             conn.commit()
             cursor.close()
 
+            # Direct Login Page par Redirect (Fast Speed)
             flash("Registration Successful! Ab Login karein.")
             return redirect("/login")
 
@@ -52,7 +48,7 @@ def register():
                 except Exception:
                     pass
             print(f"DATABASE REGISTRATION ERROR: {e}")
-            flash(f"Database error: {e}")
+            flash("Registration fail hua, kripya dubara try karein.")
             return redirect("/register")
 
         finally:
